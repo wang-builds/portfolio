@@ -26,7 +26,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
     body {
       background: var(--bg);
       color: var(--ink);
@@ -34,6 +34,11 @@
       font-variant-numeric: tabular-nums;
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      width: 100%;
+    }
+    .hero-grid > *, .kpi-grid > *, .project-card > *, .apps-grid > *, .platform-strip > *, .two-col > * {
+      min-width: 0;
     }
 
     a { color: var(--accent); text-decoration: none; }
@@ -119,11 +124,12 @@
       color: #e2e8f0;
     }
     .hero h1 {
-      font-size: clamp(26px, 4vw, 36px);
+      font-size: clamp(23px, 3.2vw, 33px);
       font-weight: 800;
       letter-spacing: -0.02em;
-      line-height: 1.24;
+      line-height: 1.26;
       color: #ffffff;
+      text-wrap: balance;
     }
     .hero-sub {
       margin-top: 12px;
@@ -608,16 +614,18 @@
     }
 
     @media (max-width: 640px) {
+      .container { padding: 0 16px; }
       .nav-links { display: none; }
-      .hero { padding: 28px 0; }
-      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
-      .avatar-card { width: 96px; height: 122px; order: -1; }
+      .hero { padding: 26px 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 18px; }
+      .avatar-card { width: 92px; height: 116px; order: -1; }
       .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .kpi-card { padding: 14px; }
-      .kpi-val { font-size: 22px; }
+      .kpi-card { padding: 13px; }
+      .kpi-val { font-size: 20px; }
       .apps-grid { grid-template-columns: 1fr; }
-      .project-body { padding: 18px; }
+      .project-body { padding: 16px; }
       .btn { width: 100%; }
+      .copy-chip { width: 100%; justify-content: space-between; }
     }
   </style>
 </head>
@@ -645,7 +653,7 @@
           <span class="hero-pill">支持先按贵司小痛点出 Demo 验效</span>
           <span class="hero-pill">AI 自动化 / 跨境 ERP IT / 软件实施 QA</span>
         </div>
-        <h1>用确定性规则 + AI 工作流，交付真正能跑上线的业务工具</h1>
+        <h1>用确定性规则 + AI 工作流，交付能跑上线的业务工具</h1>
         <p class="hero-sub">
           贺洋，工业互联网技术统招工科。专攻 Python / SQL / Dify / n8n / MCP 协议与企业业务自动化，兼具一线系统运维排障与 4 款苹果 App 全球 174 区过审闭环实操经验。以下所有成品均支持浏览器直接体验或源码核查。
         </p>
