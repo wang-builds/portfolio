@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>贺洋 · AI 自动化、跨境 ERP 与多端工具工程作品集</title>
+  <meta name="description" content="贺洋个人工程作品集：确定性规则引擎 + AI 工作流自动化 + 跨境 ERP 对账 + 全球 174 区过审 iOS 工具矩阵。" />
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-subtle: #f1f5f9;
+      --ink: #0f253c;
+      --ink-body: #243b53;
+      --ink-muted: #52606d;
+      --accent: #0f4c81;
+      --accent-soft: #e8f1fa;
+      --accent-border: #c6dcf2;
+      --ok: #047857;
+      --ok-soft: #ecfdf5;
+      --ok-border: #a7f3d0;
+      --border: #d9e2ec;
+      --radius: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 37, 60, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 37, 60, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top Nav */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 58px;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 16px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px var(--ok-soft);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-body);
+    }
+    .nav-links a { color: var(--ink-body); }
+    .nav-links a:hover { color: var(--accent); text-decoration: none; }
+
+    /* Hero */
+    .hero {
+      background: #0f253c;
+      color: #ffffff;
+      padding: 44px 0 40px;
+      border-bottom: 1px solid #1e3a5f;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #e2e8f0;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.24;
+      color: #ffffff;
+    }
+    .hero-sub {
+      margin-top: 12px;
+      font-size: 15.5px;
+      color: #cbd5e1;
+      max-width: 720px;
+      line-height: 1.65;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .btn:hover { text-decoration: none; }
+    .btn-primary {
+      background: #ffffff;
+      color: #0f253c;
+    }
+    .btn-primary:hover { background: #e8f1fa; }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
+
+    .contact-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .copy-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 4px 12px;
+      border-radius: 7px;
+      background: rgba(15, 76, 129, 0.45);
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      color: #e2e8f0;
+      font-size: 13.5px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .copy-chip:hover { background: rgba(15, 76, 129, 0.7); }
+    .copy-hint {
+      font-size: 11.5px;
+      color: #93c5fd;
+      padding-left: 6px;
+      border-left: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .avatar-card {
+      width: 132px;
+      height: 168px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      background: #1e3a5f;
+      flex-shrink: 0;
+    }
+    .avatar-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Section Layout */
+    main { padding: 32px 0 64px; }
+    .section { margin-bottom: 44px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .section-desc {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .kpi-lbl {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    /* Track Filter Tabs */
+    .track-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .track-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-body);
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .track-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .track-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+    .track-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 13.8px;
+      color: var(--ink-body);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .track-summary strong { color: var(--ink); }
+
+    /* Project Cards */
+    .project-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+    }
+    .project-card.hidden { display: none; }
+    .project-media {
+      background: #0f172a;
+      border-right: 1px solid var(--border);
+      aspect-ratio: 1280 / 760;
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .project-media.light-bg { background: #f6f7f9; }
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .project-media:hover img { transform: scale(1.015); }
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(15, 37, 60, 0.78);
+      color: #ffffff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .project-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .project-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.32;
+    }
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    .pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent-border);
+    }
+    .pill-ok {
+      background: var(--ok-soft);
+      color: var(--ok);
+      border-color: var(--ok-border);
+    }
+    .bullets {
+      list-style: none;
+      font-size: 13.8px;
+      color: var(--ink-body);
+      line-height: 1.62;
+    }
+    .bullets li {
+      position: relative;
+      padding-left: 14px;
+      margin-bottom: 7px;
+    }
+    .bullets li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #edf2f7;
+    }
+    .link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .link-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .link-btn.solid {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .link-btn.solid:hover { background: #0c3d69; color: #ffffff; }
+
+    /* App Store & Platform Matrix */
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .app-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+    .app-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .app-top img {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .app-name { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .app-ver { font-size: 12px; color: var(--ok); font-weight: 600; }
+    .app-desc { font-size: 13px; color: var(--ink-body); line-height: 1.5; }
+    .app-link { font-size: 12.5px; font-weight: 600; }
+
+    .platform-strip {
+      margin-top: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .plat-item h3 { font-size: 14.5px; font-weight: 700; color: var(--ink); margin-bottom: 4px; }
+    .plat-item p { font-size: 13px; color: var(--ink-muted); line-height: 1.5; }
+
+    /* Skills & Timeline */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel h3 {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .skill-row {
+      padding: 9px 0;
+      border-bottom: 1px solid #edf2f7;
+    }
+    .skill-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .skill-k { font-size: 13.5px; font-weight: 700; color: var(--ink); margin-bottom: 3px; }
+    .skill-v { font-size: 13.2px; color: var(--ink-body); line-height: 1.55; }
+
+    .exp-item {
+      padding: 11px 0;
+      border-bottom: 1px solid #edf2f7;
+    }
+    .exp-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .exp-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .exp-co { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .exp-time { font-size: 12.5px; font-weight: 600; color: var(--ink-muted); }
+    .exp-role { font-size: 13px; font-weight: 600; color: var(--accent); margin: 2px 0 5px; }
+    .exp-desc { font-size: 13px; color: var(--ink-body); line-height: 1.55; }
+
+    .edu-card {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .edu-title { font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .edu-sub { font-size: 13.2px; color: var(--ink-body); margin-top: 4px; max-width: 780px; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 24px 0;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.88);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 10px;
+      box-shadow: var(--shadow-md);
+      background: #ffffff;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f253c;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 90;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 900px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .project-card { grid-template-columns: 1fr; }
+      .project-media { border-right: none; border-bottom: 1px solid var(--border); }
+      .apps-grid { grid-template-columns: repeat(2, 1fr); }
+      .platform-strip { grid-template-columns: 1fr; }
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero { padding: 28px 0; }
+      .hero-grid { grid-template-columns: 1fr; gap: 20px; }
+      .avatar-card { width: 96px; height: 122px; order: -1; }
+      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .kpi-card { padding: 14px; }
+      .kpi-val { font-size: 22px; }
+      .apps-grid { grid-template-columns: 1fr; }
+      .project-body { padding: 18px; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>贺洋 · 工程实绩作品集</span>
+      </div>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#proof">官方核验</a>
+        <a href="#projects">可验货项目</a>
+        <a href="#apps">全球上架矩阵</a>
+        <a href="#background">技能与履历</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badges">
+          <span class="hero-pill">离职 · 随时到岗</span>
+          <span class="hero-pill">支持先按贵司小痛点出 Demo 验效</span>
+          <span class="hero-pill">AI 自动化 / 跨境 ERP IT / 软件实施 QA</span>
+        </div>
+        <h1>用确定性规则 + AI 工作流，交付真正能跑上线的业务工具</h1>
+        <p class="hero-sub">
+          贺洋，工业互联网技术统招工科。专攻 Python / SQL / Dify / n8n / MCP 协议与企业业务自动化，兼具一线系统运维排障与 4 款苹果 App 全球 174 区过审闭环实操经验。以下所有成品均支持浏览器直接体验或源码核查。
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://wang-builds.github.io/crossflow-agent/" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            体验 CrossFlow 跨境 ERP 看板
+          </a>
+          <a class="btn btn-ghost" href="https://wang-builds.github.io/docaudit-agent/" target="_blank" rel="noopener">
+            体验 DocAudit 标书审查沙盒
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/wang-builds" target="_blank" rel="noopener">
+            GitHub 源码仓库
+          </a>
+        </div>
+        <div class="contact-bar">
+          <button type="button" class="copy-chip" data-copy="13272336951">
+            <span>电话：13272336951</span>
+            <span class="copy-hint">点击复制</span>
+          </button>
+          <button type="button" class="copy-chip" data-copy="3152557994@qq.com">
+            <span>邮箱：3152557994@qq.com</span>
+            <span class="copy-hint">点击复制</span>
+          </button>
+        </div>
+      </div>
+      <div class="avatar-card">
+        <img src="assets/avatar.webp" alt="贺洋职场形象照" />
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section id="proof" class="section">
+      <div class="section-head">
+        <h2 class="section-title">第三方平台官方核验与实测指标</h2>
+        <span class="section-desc">所有分数与在架记录均可在外部独立目录或应用商店公开检索</span>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-val">86 / 100</div>
+          <div class="kpi-lbl">mcptry 国际 MCP 评分</div>
+          <div class="kpi-sub">法律与政府类 5,690 服务独立评测，并获 M8ven Trust Index 与 Serverdex 收录</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">51 / 51</div>
+          <div class="kpi-lbl">自动化 pytest 单测全绿</div>
+          <div class="kpi-sub">DocAudit 39/39（48 份陷阱样本 100% F1）+ CrossFlow ERP 对账 12/12 全通过</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">174 区</div>
+          <div class="kpi-lbl">Apple App Store 全球在架</div>
+          <div class="kpi-sub">4 款主力 iOS 工具多版本过审，含 StoreKit 2 订阅、11 国 ASO 及苹果小企业计划获批</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-val">2 款组件</div>
+          <div class="kpi-lbl">Apify 官方商店审核上线</div>
+          <div class="kpi-sub">云端竞品抓取与跨平台风控监控组件发布，获 Apify 开发者团队社区邀约 + Edge 扩展过审</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="section-head">
+        <h2 class="section-title">核心可验货上线项目（点击截图可放大细看）</h2>
+        <span class="section-desc">按岗位视角切换，快速定位与贵司最匹配的落地成品</span>
+      </div>
+
+      <div class="track-bar" role="tablist" aria-label="岗位视角筛选">
+        <button type="button" class="track-btn active" data-track="all">全部成品（4）</button>
+        <button type="button" class="track-btn" data-track="ai">AI 自动化与 Agent 工作流</button>
+        <button type="button" class="track-btn" data-track="crossborder">深圳跨境 ERP 与出海工具</button>
+        <button type="button" class="track-btn" data-track="ops">软件实施 / 自动化测试 QA / IT 运维</button>
+      </div>
+
+      <div class="track-summary" id="track-summary">
+        <strong>全部成品总览</strong>：覆盖企业 ERP SQL 对账、长文档防幻觉审查、离线音视频批剪以及全球 174 区出海工具矩阵，可直接点开沙盒验货。
+      </div>
+
+      <div class="project-list">
+        <article class="project-card" data-tracks="all ai crossborder ops">
+          <div class="project-media light-bg" data-zoom="assets/crossflow.webp">
+            <img src="assets/crossflow.webp" alt="CrossFlow-Agent 跨境多平台 ERP 对账与风控引擎看板截图" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <div class="project-body">
+            <div>
+              <h3 class="project-title">CrossFlow-Agent · 跨境多平台 ERP 订单对账与飞书告警引擎</h3>
+              <div class="pills">
+                <span class="pill pill-ok">12/12 pytest 全绿</span>
+                <span class="pill">Python + SQLite SQL</span>
+                <span class="pill">Dify DSL + n8n</span>
+                <span class="pill">飞书 Webhook 红卡</span>
+              </div>
+              <ul class="bullets">
+                <li><strong>直击跨境与实施核心痛点</strong>：对齐 Amazon / TikTok Shop / Shopify 订单、SKU 成本主表与海外仓运费账单，毫秒级拦截重复导单、SKU 漏映射、毛利倒挂、运费虚高超 35%、退款仍发货与超卖 6 大异常。</li>
+                <li><strong>确定性 SQL + 工作流闭环</strong>：内置 LEFT JOIN / GROUP BY HAVING 查重 SQL、可导入 Dify DSL、n8n 定时巡检 JSON 及飞书多维表格红卡工单。</li>
+                <li><strong>零上传浏览器沙盒</strong>：16 行多币种实测样本拦截 $231.54 资金损失，支持面试官直接拖入自家脱敏 CSV 现场体验。</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a class="link-btn solid" href="https://wang-builds.github.io/crossflow-agent/" target="_blank" rel="noopener">打开在线交互看板</a>
+              <a class="link-btn" href="https://github.com/wang-builds/crossflow-agent" target="_blank" rel="noopener">查看源码与 Dify/n8n 模板</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-tracks="all ai ops">
+          <div class="project-media" data-zoom="assets/docaudit.webp">
+            <img src="assets/docaudit.webp" alt="DocAudit-Agent 长文档混合 AI 合规审查工作台截图" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <div class="project-body">
+            <div>
+              <h3 class="project-title">DocAudit-Agent / BidGuard Pro · 企业长文档混合 AI 合规审查与 MCP 服务</h3>
+              <div class="pills">
+                <span class="pill pill-ok">mcptry 86/100</span>
+                <span class="pill pill-ok">M8ven Trust 收录</span>
+                <span class="pill pill-ok">39/39 pytest 全绿</span>
+                <span class="pill">OOXML AST + MCP</span>
+              </div>
+              <ul class="bullets">
+                <li><strong>彻底解决大模型审合同幻觉</strong>：前置 6 大确定性 OOXML AST 规则，P95 延迟仅 1.84ms，精准揪出大小写金额错位、表格合计行算术错与跨页眉串档等致命废标硬伤。</li>
+                <li><strong>48 份陷阱评测集实测 100% F1</strong>：将传统正则基线 37.5% 召回率拉升至 100%，同步封装标准 MCP 协议服务端与 Cloudflare Workers 边缘接口。</li>
+                <li><strong>纯浏览器原生本地解析</strong>：拖入真实 .docx 文档全程不上传云端，保障企业合同与标书数据隐私。</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a class="link-btn solid" href="https://wang-builds.github.io/docaudit-agent/" target="_blank" rel="noopener">打开在线本地审校沙盒</a>
+              <a class="link-btn" href="https://github.com/wang-builds/docaudit-agent" target="_blank" rel="noopener">查看开源代码与单测</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-tracks="all ai ops">
+          <div class="project-media" data-zoom="assets/cutword.webp">
+            <img src="assets/cutword.webp" alt="CutWord 剪字原生离线音视频自动批剪界面截图" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <div class="project-body">
+            <div>
+              <h3 class="project-title">CutWord 剪字 · Swift 6 原生离线音视频自动批剪与无头 CLI</h3>
+              <div class="pills">
+                <span class="pill pill-ok">2.2MB 原生零依赖</span>
+                <span class="pill">Swift 6 + Apple Neural Engine</span>
+                <span class="pill">无头批量 CLI</span>
+                <span class="pill">Homebrew 分发</span>
+              </div>
+              <ul class="bullets">
+                <li><strong>本地离线零云端上传</strong>：声学自动定位气口停顿、口癖词与 NG 重录废句，实测精剪省去 41% 冗余时长。</li>
+                <li><strong>工程化批量交付能力</strong>：同步封装命令行无头模式支持文件夹无人值守批处理，直出标准 SRT 字幕与 FCPXML 剪辑工程，熟悉桌面打包与 Homebrew 分发。</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a class="link-btn solid" href="https://github.com/wang-builds/cutword" target="_blank" rel="noopener">查看开源仓库与发行包</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-tracks="all crossborder">
+          <div class="project-media" data-zoom="assets/purescan.webp">
+            <img src="assets/purescan.webp" alt="PureScan 全球 174 区在架应用与竞品对比落地页截图" />
+            <span class="zoom-hint">点击放大</span>
+          </div>
+          <div class="project-body">
+            <div>
+              <h3 class="project-title">PureScan &amp; WaitCam · 海外工具产品上架、PPP 分国定价与对比落地页</h3>
+              <div class="pills">
+                <span class="pill pill-ok">App Store 174 区在架</span>
+                <span class="pill">StoreKit 2 订阅</span>
+                <span class="pill">15 核心区 PPP 定价</span>
+                <span class="pill">Apify 竞品采集</span>
+              </div>
+              <ul class="bullets">
+                <li><strong>海外产品与增长全链路</strong>：用自研 Apify 组件抓取海外商店差评缺口，独立完成离线 OCR 工具开发、11 国本地化 ASO、7 天试用订阅墙及高对比双语落地页转化。</li>
+                <li><strong>深谙海外平台审核合规</strong>：多次零阻滞通过 Apple 2.3/3.1.2/4.3 审核，同步跑通 Amazon KDP 双书（Kindle + 纸书 + A+ 内容）全球审核。</li>
+              </ul>
+            </div>
+            <div class="card-actions">
+              <a class="link-btn solid" href="https://a3152557994-ship-it.github.io/purescan/vs-yuka.html" target="_blank" rel="noopener">PureScan 竞品对比页</a>
+              <a class="link-btn" href="https://a3152557994-ship-it.github.io/waitcam/" target="_blank" rel="noopener">WaitCam 双语官网</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="apps" class="section">
+      <div class="section-head">
+        <h2 class="section-title">全球多平台官方审核上架矩阵</h2>
+        <span class="section-desc">覆盖 Apple App Store、Apify Store、Microsoft Edge 扩展与 Amazon KDP</span>
+      </div>
+
+      <div class="apps-grid">
+        <div class="app-card">
+          <div class="app-top">
+            <img src="assets/icon-purescan.webp" alt="PureScan 图标" />
+            <div>
+              <div class="app-name">PureScan 配料照妖镜</div>
+              <div class="app-ver">v1.0.3 · 174 区在架</div>
+            </div>
+          </div>
+          <p class="app-desc">离线 Vision OCR 扫描配料表避雷，175 国阶梯定价与 StoreKit 2 订阅。</p>
+          <a class="app-link" href="https://a3152557994-ship-it.github.io/purescan/vs-yuka.html" target="_blank" rel="noopener">查看对比落地页 →</a>
+        </div>
+
+        <div class="app-card">
+          <div class="app-top">
+            <img src="assets/icon-cleanshield.webp" alt="CleanShield 图标" />
+            <div>
+              <div class="app-name">CleanShield 净盾隐私</div>
+              <div class="app-ver">v1.0.1 · 174 区在架</div>
+            </div>
+          </div>
+          <p class="app-desc">Safari 内容拦截与脱敏助手，真机多语言兼容性回归通过苹果审核。</p>
+          <a class="app-link" href="https://github.com/wang-builds" target="_blank" rel="noopener">开发者主页核验 →</a>
+        </div>
+
+        <div class="app-card">
+          <div class="app-top">
+            <img src="assets/icon-waitcam.webp" alt="WaitCam 图标" />
+            <div>
+              <div class="app-name">WaitCam 等片相机</div>
+              <div class="app-ver">v1.0.1 · 174 区在架</div>
+            </div>
+          </div>
+          <p class="app-desc">灵动岛延时冲洗胶片相机，15 核心区 PPP 定价与欧美港台双语转化页。</p>
+          <a class="app-link" href="https://a3152557994-ship-it.github.io/waitcam/" target="_blank" rel="noopener">查看双语官网 →</a>
+        </div>
+
+        <div class="app-card">
+          <div class="app-top">
+            <img src="assets/icon-cupsnap.webp" alt="CupSnap 图标" />
+            <div>
+              <div class="app-name">CupSnap 贴一杯手账</div>
+              <div class="app-ver">v1.0.1 · 174 区在架</div>
+            </div>
+          </div>
+          <p class="app-desc">11 国本地化 ASO 与实拍饮品贴纸工具，完整跑通跨区商店元数据配置。</p>
+          <a class="app-link" href="https://github.com/wang-builds" target="_blank" rel="noopener">开发者主页核验 →</a>
+        </div>
+      </div>
+
+      <div class="platform-strip">
+        <div class="plat-item">
+          <h3>Apify 官方商店 · 2 款自动化采集组件</h3>
+          <p>独立发布 store-radar-apify-actor 与 polymarket-kalshi-risk-whale-radar，128MB 纯 HTTP 轻量架构，获 Apify 开发者团队社区邀约。</p>
+        </div>
+        <div class="plat-item">
+          <h3>Microsoft Edge Add-ons · 官方过审扩展</h3>
+          <p>独立开发并上架 Edge Table Cleaner 网页表格一键清洗导出扩展，跑通浏览器插件权限安全审计。</p>
+        </div>
+        <div class="plat-item">
+          <h3>Amazon KDP &amp; Google Play Books 合规</h3>
+          <p>独立跑通美亚双书（Kindle + 纸书 + A+ 内容）全球审核与 Google Play 图书合作伙伴资质，熟悉海外平台审核机制。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="background" class="section">
+      <div class="section-head">
+        <h2 class="section-title">核心技术矩阵、真实工作履历与教育背景</h2>
+        <span class="section-desc">时间线清晰可查，既能沉在一线搞定排障洗数，也能用自动化脚本降本提效</span>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <h3>核心技术与交付能力</h3>
+          <div class="skill-row">
+            <div class="skill-k">AI 工作流与 Agent 集成</div>
+            <div class="skill-v">熟练搭建 Dify / Coze / n8n 企业自动化流、RAG 知识库、MCP 协议服务端、Structured Output 校验与确定性防幻觉评测集。</div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-k">Python / SQL 与数据清洗</div>
+            <div class="skill-v">熟练编写 Python（Asyncio / SQLite / pytest / Playwright）脚本、SQL（LEFT JOIN / GROUP BY HAVING 去重对账）及 Excel（VLOOKUP / 透视表）。</div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-k">软件实施、测试与系统运维</div>
+            <div class="skill-v">扎实掌握 Win10/11 与 macOS 装机排障、共享打印报错（0x0000011b）、DHCP/局域网排查、向日葵/ToDesk 远程支持、黑盒/边界测试与自动化回归。</div>
+          </div>
+          <div class="skill-row">
+            <div class="skill-k">出海合规与多端上线</div>
+            <div class="skill-v">熟悉 Apple App Store 174 区上架、StoreKit 2 订阅、11 国 ASO、Cloudflare Workers 边缘接口与飞书/企微 Webhook 自动化集成。</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>工作与实习经历</h3>
+          <div class="exp-item">
+            <div class="exp-top">
+              <span class="exp-co">重庆医格仕生物科技有限公司</span>
+              <span class="exp-time">2025.07 – 2026.11</span>
+            </div>
+            <div class="exp-role">线上业务运营与数据台账专员</div>
+            <p class="exp-desc">负责线上进线客户需求拆解、参数对比报价与企微社群转化跟进；每日使用 Excel（VLOOKUP/透视表）与脚本清洗进线及成交台账，并辅助团队落地 AI 图文排版与违禁词合规自查。</p>
+          </div>
+          <div class="exp-item">
+            <div class="exp-top">
+              <span class="exp-co">友诚电脑</span>
+              <span class="exp-time">2024.07 – 2025.06</span>
+            </div>
+            <div class="exp-role">电脑技术支持与系统维护顾问</div>
+            <p class="exp-desc">通过同城现场与远程桌面（向日葵/ToDesk）排查系统装机、蓝屏硬件冲突、共享打印报错（0x0000011b）、局域网路由及办公软件环境部署，并沉淀高频故障排查手册。</p>
+          </div>
+          <div class="exp-item">
+            <div class="exp-top">
+              <span class="exp-co">武汉市洪山区电子信息技术中心</span>
+              <span class="exp-time">2024.01 – 2024.06</span>
+            </div>
+            <div class="exp-role">IT 运维与数据整理实习生（结业考核 99 分）</div>
+            <p class="exp-desc">负责单位办公终端、打印外设与内网日常巡检排障，协助核对整理各科室电子台账，严守数据规范，零失误通过考核（99 分）。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="edu-card">
+        <div>
+          <div class="edu-title">湖南工业职业技术学院 · 工业互联网技术（全日制统招大专 · 学信网可查）</div>
+          <div class="edu-sub">
+            专业方向涵盖计算机网络、数据库基础、自动化控制与企业信息系统运维；在校任校机房助理管理员（维护 3 间机房 150+ 台终端与内网），连续获校级一等奖学金、二等奖学金及“文明学生”称号。
+          </div>
+        </div>
+        <div class="exp-time">2021.09 – 2024.06</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>贺洋 · 可现场演示所有项目源码、自动化单测与线上沙盒</span>
+      <span>电话：13272336951 &nbsp;|&nbsp; 邮箱：3152557994@qq.com</span>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大预览图">
+    <img id="lightbox-img" src="" alt="项目高清大图" />
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const trackSummaries = {
+      all: "<strong>全部成品总览</strong>：覆盖企业 ERP SQL 对账、长文档防幻觉审查、离线音视频批剪以及全球 174 区出海工具矩阵，可直接点开沙盒验货。",
+      ai: "<strong>AI 自动化与 Agent 视角</strong>：重点查看 CrossFlow-Agent（Dify DSL + n8n + 飞书告警）、DocAudit-Agent（MCP 86/100 防幻觉引擎）与 CutWord 无头 CLI。",
+      crossborder: "<strong>深圳跨境 ERP 与出海视角</strong>：重点查看 CrossFlow-Agent 多平台订单/运费 SQL 风控看板，以及 PureScan/WaitCam 全球 174 区过审、PPP 分国定价与 Apify 竞品采集。",
+      ops: "<strong>软件实施 / 测试 QA / IT 运维视角</strong>：重点查看 CrossFlow 实施导库 SQL 对账（12/12 单测）、DocAudit 48 份边界陷阱测试集（39/39 单测）与真实机房/电脑网络排障履历。"
+    };
+
+    const buttons = document.querySelectorAll(".track-btn");
+    const cards = document.querySelectorAll(".project-card");
+    const summaryEl = document.getElementById("track-summary");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const track = btn.dataset.track;
+        buttons.forEach((b) => b.classList.toggle("active", b === btn));
+        summaryEl.innerHTML = trackSummaries[track] || trackSummaries.all;
+        cards.forEach((card) => {
+          const list = (card.dataset.tracks || "").split(" ");
+          card.classList.toggle("hidden", track !== "all" && !list.includes(track));
+        });
+      });
+    });
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    document.querySelectorAll("[data-copy]").forEach((el) => {
+      el.addEventListener("click", async () => {
+        const val = el.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(val);
+          showToast("已复制：" + val);
+        } catch {
+          showToast(val);
+        }
+      });
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    document.querySelectorAll("[data-zoom]").forEach((el) => {
+      el.addEventListener("click", () => {
+        lightboxImg.src = el.dataset.zoom;
+        lightbox.classList.add("open");
+      });
+    });
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
