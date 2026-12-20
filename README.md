@@ -1,9 +1,9 @@
-# 贺洋 · 个人工程与自动化作品集
+# 贺洋 · 软件实施、客户培训与工具开发
 
-在线访问：https://wang-builds.github.io/portfolio/
+[打开作品集](https://wang-builds.github.io/portfolio/)
 
-## 收录核心可验证成品
-- **CrossFlow-Agent**：跨境多平台 ERP 订单对账与飞书告警引擎（SQLite SQL + Dify DSL + n8n + 12/12 pytest）
-- **DocAudit-Agent / BidGuard Pro**：企业长文档混合 AI 合规审查与 MCP 服务（mcptry 86/100、M8ven 收录、39/39 pytest）
-- **CutWord 剪字**：Swift 6 原生离线音视频自动批剪与无头 CLI
-- **全球 174 区过审多端矩阵**：4 款 Apple App Store 主力 iOS 应用 + 2 款 Apify 官方商店采集组件 + Microsoft Edge 官方扩展
+- [CrossFlow 订单核对](https://wang-builds.github.io/crossflow-agent/) · 在一笔订单中区分多商品与重复导单。
+- [DocAudit 文档检查](https://wang-builds.github.io/docaudit-agent/) · 对照问题样本与正常样本。
+- [CutWord 剪字](https://github.com/wang-builds/cutword/blob/main/docs/sample/README.md) · 按时间码复核粗剪与字幕。
+
+[联系作者](mailto:a3152557994@gmail.com) · 首次沟通请勿发送客户数据或未公开素材。

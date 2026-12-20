@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>贺洋 · AI 自动化、跨境 ERP 与多端工具工程作品集</title>
-  <meta name="description" content="贺洋个人工程作品集：确定性规则引擎 + AI 工作流自动化 + 跨境 ERP 对账 + 全球 174 区过审 iOS 工具矩阵。" />
+  <title>贺洋 · 软件实施、客户培训与工具开发</title>
+  <meta name="description" content="看订单核对、文档检查和口播剪辑的实际演示，了解我的实施、培训和定制服务。" />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -627,6 +627,14 @@
       .btn { width: 100%; }
       .copy-chip { width: 100%; justify-content: space-between; }
     }
+    .card-actions{margin-top:16px}
+    .contact-bar a{text-decoration:none}
+    .hero h1{font-size:clamp(28px,4.35vw,55px);line-height:1.28}
+    .track-summary {line-height:1.6}
+    .project-title,.exp-desc,.hero-sub,.kpi-sub{overflow-wrap:anywhere}
+    .app-card,.project-body,.panel,.hero-grid>*{min-width:0}
+    @media(max-width:650px){.hero h1{font-size:clamp(24px,6.9vw,34px)}.avatar-card{display:none}.hero-grid{grid-template-columns:1fr}.topbar-inner{flex-wrap:wrap}.hero{padding:26px 0}.hero-actions{gap:9px}.hero-badges{gap:6px}.copy-chip{justify-content:center}}
+    #proof{padding-top:28px}
   </style>
 </head>
 <body>
@@ -634,13 +642,13 @@
     <div class="container topbar-inner">
       <div class="brand">
         <span class="brand-dot" aria-hidden="true"></span>
-        <span>贺洋 · 工程实绩作品集</span>
+        <span>贺洋 · 软件实施与工具开发</span>
       </div>
       <nav class="nav-links" aria-label="页面导航">
-        <a href="#proof">官方核验</a>
-        <a href="#projects">可验货项目</a>
-        <a href="#apps">全球上架矩阵</a>
-        <a href="#background">技能与履历</a>
+        <a href="#proof">案例复核</a>
+        <a href="#projects">项目演示</a>
+        <a href="#apps">移动应用</a>
+        <a href="#background">关于我</a>
       </nav>
     </div>
   </header>
@@ -648,39 +656,18 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="hero-badges">
-          <span class="hero-pill">离职 · 随时到岗</span>
-          <span class="hero-pill">支持先按贵司小痛点出 Demo 验效</span>
-          <span class="hero-pill">AI 自动化 / 跨境 ERP IT / 软件实施 QA</span>
-        </div>
-        <h1>用确定性规则 + AI 工作流，交付能跑上线的业务工具</h1>
-        <p class="hero-sub">
-          贺洋，专攻 Dify / n8n / RPA / Python / SQL / MCP 与企业业务系统自动化，兼具一线网络运维排障与 4 款苹果 App 全球 174 区过审闭环实操经验。以下所有成品均支持浏览器直接体验或源码核查。
-        </p>
+        <div class="hero-badges"><span class="hero-pill">软件实施与客户培训</span><span class="hero-pill">接受项目合作</span></div>
+        <h1>同一笔订单出现三行，<br>仓库该发几件？</h1>
+        <p class="hero-sub">我是贺洋。我做业务软件和操作培训。打开这个例子，你会看到两件不同商品和一行重复记录，也能亲手验证怎样避免多发或漏发。</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wang-builds.github.io/crossflow-agent/" target="_blank" rel="noopener">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-            体验 CrossFlow 跨境 ERP 看板
-          </a>
-          <a class="btn btn-ghost" href="https://wang-builds.github.io/docaudit-agent/" target="_blank" rel="noopener">
-            体验 DocAudit 标书审查沙盒
-          </a>
-          <a class="btn btn-ghost" href="https://github.com/wang-builds" target="_blank" rel="noopener">
-            GitHub 源码仓库
-          </a>
+          <a class="btn btn-primary" href="https://wang-builds.github.io/crossflow-agent/">试算这笔订单 →</a>
+          <a class="btn btn-ghost" href="https://github.com/a3152557994-ship-it/a3152557994-ship-it/blob/main/crossflow/training.pdf">看一页培训材料</a>
+          <a class="btn btn-ghost" href="#projects">其他项目</a>
         </div>
         <div class="contact-bar">
-          <a class="copy-chip" href="tel:13272336951" style="text-decoration:none;">
-            <span>电话：13272336951</span>
-            <span class="copy-hint">点击直拨</span>
-          </a>
-          <button type="button" class="copy-chip" data-copy="13272336951">
-            <span>复制手机号</span>
-          </button>
-          <button type="button" class="copy-chip" data-copy="3152557994@qq.com">
-            <span>邮箱：3152557994@qq.com</span>
-            <span class="copy-hint">点击复制</span>
-          </button>
+          <a class="copy-chip" href="mailto:a3152557994@gmail.com?subject=%E8%BD%AF%E4%BB%B6%E5%AE%9E%E6%96%BD%E4%B8%8E%E5%AE%A2%E6%88%B7%E5%9F%B9%E8%AE%AD&amp;body=%E5%85%AC%E5%8F%B8%E4%B8%8E%E5%B2%97%E4%BD%8D%E9%93%BE%E6%8E%A5%EF%BC%9A%0A%E5%B7%A5%E4%BD%9C%E5%9F%8E%E5%B8%82%E3%80%81%E5%87%BA%E5%B7%AE%E5%AE%89%E6%8E%92%EF%BC%9A%0A%E4%B8%BB%E8%A6%81%E5%AE%A2%E6%88%B7%E5%92%8C%E4%B8%8A%E7%BA%BF%E5%9C%BA%E6%99%AF%EF%BC%9A">联系我聊岗位</a>
+          <a class="copy-chip" href="mailto:a3152557994@gmail.com?subject=CrossFlow%20%E5%AF%B9%E8%B4%A6%E8%AF%95%E5%81%9A&amp;body=%E8%AE%A2%E5%8D%95%E6%9D%A5%E8%87%AA%E5%93%AA%E4%BA%9B%E7%B3%BB%E7%BB%9F%EF%BC%9F%0A%E5%93%AA%E4%BA%9B%E5%BC%82%E5%B8%B8%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%EF%BC%9F%0A%E5%B8%8C%E6%9C%9B%E5%A6%82%E4%BD%95%E5%A4%8D%E6%A0%B8%E7%BB%93%E6%9E%9C%EF%BC%9F%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%E5%92%8C%E6%9C%9F%E6%9C%9B%E6%97%A5%E6%9C%9F%EF%BC%9A%0A%E8%AF%B7%E6%9A%82%E5%8B%BF%E5%8F%91%E9%80%81%E7%9C%9F%E5%AE%9E%E5%AE%A2%E6%88%B7%E8%B5%84%E6%96%99%E3%80%82">咨询对账试做</a>
+          <button type="button" class="copy-chip" data-copy="a3152557994@gmail.com">a3152557994@gmail.com · 复制</button>
         </div>
       </div>
       <div class="avatar-card">
@@ -692,306 +679,74 @@
   <main class="container">
     <section id="proof" class="section">
       <div class="section-head">
-        <h2 class="section-title">第三方平台官方核验与实测指标</h2>
-        <span class="section-desc">所有分数与在架记录均可在外部独立目录或应用商店公开检索</span>
+        <h2 class="section-title">一笔订单，两种判断</h2>
+        <span class="section-desc">CrossFlow · 模拟订单 SHOP-001，金额单位为美元</span>
       </div>
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-val">分类 #1</div>
-          <div class="kpi-lbl">Serverdex #1 / 2,442 + mcptry 86</div>
-          <div class="kpi-sub">DocAudit 在 48,000+ 官方目录法律政府类 <a href="https://serverdex.io/server/io-github-a3152557994-ship-it-bid-docx-checker" target="_blank" rel="noopener" style="color:#0f4c81;font-weight:600;">Serverdex 排名 #1</a>，<a href="https://mcptry.com/servers/io.github.a3152557994-ship-it/bid-docx-checker" target="_blank" rel="noopener" style="color:#0f4c81;font-weight:600;">mcptry 86/100</a> · M8ven 收录</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">100% 检出</div>
-          <div class="kpi-lbl">51 项自动化回归全绿</div>
-          <div class="kpi-sub">DocAudit 48 份问题文档 100% 检出（39 项单测）+ CrossFlow 对账 12 项全通过</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">174 区</div>
-          <div class="kpi-lbl">Apple App Store 全球在架</div>
-          <div class="kpi-sub">4 款主力 iOS 工具过审在架，含多国本地化 ASO、买断定价与分区阶梯定价</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-val">全套过审</div>
-          <div class="kpi-lbl">小程序/商户号支付 + 7 大平台</div>
-          <div class="kpi-sub">跑通微/支/抖三端小程序、微信/支付宝双商户号支付、Apple 小企业计划、腾讯云 WorkBuddy、Apify 与 Edge 官方审核</div>
-        </div>
-      </div>
+      <div class="kpi-grid"><div class="kpi-card"><div class="kpi-val">01</div><div class="kpi-lbl">核对商品</div><div class="kpi-sub">一盏灯 $100，一个扩展坞 $60。订单号相同，商品不同。</div></div><div class="kpi-card"><div class="kpi-val">02</div><div class="kpi-lbl">核对重复行</div><div class="kpi-sub">灯的明细出现两次。先保留原始记录，核对行号、数量和物流。</div></div><div class="kpi-card"><div class="kpi-val">03</div><div class="kpi-lbl">用副本复测</div><div class="kpi-sub">确认是重复导入后，在副本中只移除多出的那一行。</div></div><div class="kpi-card"><div class="kpi-val">$160</div><div class="kpi-lbl">核对最终金额</div><div class="kpi-sub">应保留两件商品。换一下商品顺序，金额也应相同。</div></div></div>
     </section>
-
     <section id="projects" class="section">
       <div class="section-head">
-        <h2 class="section-title">核心可验货上线项目（点击截图可放大细看）</h2>
-        <span class="section-desc">按岗位视角切换，快速定位与贵司最匹配的落地成品</span>
+        <h2 class="section-title">项目演示</h2><span class="section-desc">点击图片放大，或直接打开演示和样本</span>
       </div>
-
-      <div class="track-bar" role="tablist" aria-label="岗位视角筛选">
-        <button type="button" class="track-btn active" data-track="all">全部成品（4）</button>
-        <button type="button" class="track-btn" data-track="ai">AI 自动化与 Agent 工作流</button>
-        <button type="button" class="track-btn" data-track="crossborder">跨境电商 ERP 与出海工具</button>
-        <button type="button" class="track-btn" data-track="ops">软件实施 / 自动化测试 QA / IT 运维</button>
+      <div class="track-bar" role="group" aria-label="按用途查看">
+        <button class="track-btn active" aria-pressed="true" data-track="all">全部项目</button>
+        <button class="track-btn" aria-pressed="false" data-track="ops">实施与培训</button>
+        <button class="track-btn" aria-pressed="false" data-track="crossborder">电商业务</button>
+        <button class="track-btn" aria-pressed="false" data-track="ai">内容处理</button>
       </div>
-
-      <div class="track-summary" id="track-summary">
-        <strong>全部成品总览</strong>：覆盖企业 ERP SQL 对账、长文档防幻觉审查、离线音视频批剪以及全球 174 区出海工具矩阵，可直接点开沙盒验货。
-      </div>
-
+      <div class="track-summary" id="track-summary" aria-live="polite">每个案例都附有复核方法。可先使用模拟数据，无需提供客户文件。</div>
       <div class="project-list">
-        <article class="project-card" data-tracks="all ai crossborder ops">
-          <div class="project-media light-bg" data-zoom="assets/crossflow.webp">
-            <img src="assets/crossflow.webp" alt="CrossFlow-Agent 跨境多平台 ERP 对账与风控引擎看板截图" />
+        <article class="project-card" data-tracks="all crossborder ops">
+          <div class="project-media light-bg" role="button" tabindex="0" aria-label="放大项目截图" data-zoom="assets/lines.png">
+            <img src="assets/lines.png" alt="CrossFlow-Agent 跨境多平台 ERP 对账与风控引擎看板截图" />
             <span class="zoom-hint">点击放大</span>
           </div>
-          <div class="project-body">
-            <div>
-              <h3 class="project-title">CrossFlow-Agent · 跨境多平台 ERP 订单对账与飞书告警引擎</h3>
-              <div class="pills">
-                <span class="pill pill-ok">12/12 pytest 全绿</span>
-                <span class="pill">Python + SQLite SQL</span>
-                <span class="pill">Dify DSL + n8n</span>
-                <span class="pill">飞书 Webhook 红卡</span>
-              </div>
-              <ul class="bullets">
-                <li><strong>直击跨境与实施核心痛点</strong>：对齐 Amazon / TikTok Shop / Shopify 订单、SKU 成本主表与海外仓运费账单，毫秒级拦截重复导单、SKU 漏映射、毛利倒挂、运费虚高超 35%、退款仍发货与超卖 6 大异常。</li>
-                <li><strong>确定性 SQL + 工作流闭环</strong>：内置 LEFT JOIN / GROUP BY HAVING 查重 SQL、可导入 Dify DSL、n8n 定时巡检 JSON 及飞书多维表格红卡工单。</li>
-                <li><strong>零上传浏览器沙盒</strong>：16 行多币种实测样本拦截 $231.54 资金损失，支持面试官直接拖入自家脱敏 CSV 现场体验。</li>
-              </ul>
-            </div>
-            <div class="card-actions">
-              <a class="link-btn solid" href="https://wang-builds.github.io/crossflow-agent/" target="_blank" rel="noopener">打开在线交互看板</a>
-              <a class="link-btn" href="https://github.com/wang-builds/crossflow-agent" target="_blank" rel="noopener">查看源码与 Dify/n8n 模板</a>
-            </div>
-          </div>
-        </article>
+          <div class="project-body"><div><h3 class="project-title">CrossFlow · 订单核对与培训</h3><div class="pills"><span class="pill">Python</span><span class="pill">SQLite</span><span class="pill">CSV</span></div><ul class="bullets"><li>在内置样本里选「致命」，对照尾号 009 的重复记录和尾号 008 的退款发货冲突。</li><li>操作员要能解释为什么不能直接删行，并用副本复核。演示只使用样例成本和运费。</li></ul></div><div class="card-actions"><a class="link-btn solid" href="https://wang-builds.github.io/crossflow-agent/">打开对账演示</a><a class="link-btn" href="https://github.com/wang-builds/crossflow-agent/tree/main/tests">查看测试</a><a class="link-btn" href="mailto:a3152557994@gmail.com?subject=CrossFlow%20%E5%AF%B9%E8%B4%A6%E8%AF%95%E5%81%9A&amp;body=%E8%AE%A2%E5%8D%95%E6%9D%A5%E8%87%AA%E5%93%AA%E4%BA%9B%E7%B3%BB%E7%BB%9F%EF%BC%9F%0A%E5%93%AA%E4%BA%9B%E5%BC%82%E5%B8%B8%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%EF%BC%9F%0A%E5%B8%8C%E6%9C%9B%E5%A6%82%E4%BD%95%E5%A4%8D%E6%A0%B8%E7%BB%93%E6%9E%9C%EF%BC%9F%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%E5%92%8C%E6%9C%9F%E6%9C%9B%E6%97%A5%E6%9C%9F%EF%BC%9A%0A%E8%AF%B7%E6%9A%82%E5%8B%BF%E5%8F%91%E9%80%81%E7%9C%9F%E5%AE%9E%E5%AE%A2%E6%88%B7%E8%B5%84%E6%96%99%E3%80%82">咨询试做</a></div></div></article>
 
         <article class="project-card" data-tracks="all ai ops">
-          <div class="project-media" data-zoom="assets/docaudit.webp">
+          <div class="project-media" role="button" tabindex="0" aria-label="放大项目截图" data-zoom="assets/docaudit.webp">
             <img src="assets/docaudit.webp" alt="DocAudit-Agent 长文档混合 AI 合规审查工作台截图" />
             <span class="zoom-hint">点击放大</span>
           </div>
-          <div class="project-body">
-            <div>
-              <h3 class="project-title">DocAudit-Agent / BidGuard Pro · 企业长文档混合 AI 合规审查与 MCP 服务</h3>
-              <div class="pills">
-                <span class="pill pill-ok">Serverdex #1 / 2,442</span>
-                <span class="pill pill-ok">mcptry 86/100</span>
-                <span class="pill pill-ok">M8ven 信任收录</span>
-                <span class="pill pill-ok">39/39 pytest 全绿</span>
-              </div>
-              <ul class="bullets">
-                <li><strong>彻底解决大模型审合同幻觉</strong>：前置 6 大确定性 OOXML AST 规则，P95 延迟仅 1.84ms，精准揪出大小写金额错位、表格合计行算术错与跨页眉串档等致命废标硬伤。</li>
-                <li><strong>48 份陷阱评测集实测 100% F1</strong>：将传统正则基线 37.5% 召回率拉升至 100%，同步封装标准 MCP 协议服务端与 Cloudflare Workers 边缘接口。</li>
-                <li><strong>纯浏览器原生本地解析</strong>：拖入真实 .docx 文档全程不上传云端，保障企业合同与标书数据隐私。</li>
-              </ul>
-            </div>
-            <div class="card-actions">
-              <a class="link-btn solid" href="https://wang-builds.github.io/docaudit-agent/" target="_blank" rel="noopener">打开在线本地审校沙盒</a>
-              <a class="link-btn" href="https://github.com/wang-builds/docaudit-agent" target="_blank" rel="noopener">查看开源代码与单测</a>
-              <a class="link-btn" href="https://serverdex.io/server/io-github-a3152557994-ship-it-bid-docx-checker" target="_blank" rel="noopener">Serverdex 分类 #1 核验</a>
-            </div>
-          </div>
-        </article>
+          <div class="project-body"><div><h3 class="project-title">DocAudit · Word 文档检查</h3><div class="pills"><span class="pill">Python</span><span class="pill">OOXML</span><span class="pill">文档校对</span></div><ul class="bullets"><li>对照问题样本和正常合同，检查金额、日期和表格合计。</li><li>提醒经办人回到原文复核。仓库里有合成文档的测试方法，未用客户文件评估准确率。</li></ul></div><div class="card-actions"><a class="link-btn solid" href="https://wang-builds.github.io/docaudit-agent/">切换文档样本</a><a class="link-btn" href="https://github.com/wang-builds/docaudit-agent/blob/main/benchmarks/run_benchmark.py">查看评测实现</a></div></div></article>
 
-        <article class="project-card" data-tracks="all ai ops">
-          <div class="project-media" data-zoom="assets/cutword.webp">
+        <article class="project-card" data-tracks="all ai">
+          <div class="project-media" role="button" tabindex="0" aria-label="放大项目截图" data-zoom="assets/cutword.webp">
             <img src="assets/cutword.webp" alt="CutWord 剪字原生离线音视频自动批剪界面截图" />
             <span class="zoom-hint">点击放大</span>
           </div>
-          <div class="project-body">
-            <div>
-              <h3 class="project-title">CutWord 剪字 · Swift 6 原生离线音视频自动批剪与无头 CLI</h3>
-              <div class="pills">
-                <span class="pill pill-ok">2.2MB 原生零依赖</span>
-                <span class="pill">Swift 6 + Apple Neural Engine</span>
-                <span class="pill">无头批量 CLI</span>
-                <span class="pill">Homebrew 分发</span>
-              </div>
-              <ul class="bullets">
-                <li><strong>本地离线零云端上传</strong>：声学自动定位气口停顿、口癖词与 NG 重录废句，实测精剪省去 41% 冗余时长。</li>
-                <li><strong>工程化批量交付能力</strong>：同步封装命令行无头模式支持文件夹无人值守批处理，直出标准 SRT 字幕与 FCPXML 剪辑工程，熟悉桌面打包与 Homebrew 分发。</li>
-              </ul>
-            </div>
-            <div class="card-actions">
-              <a class="link-btn solid" href="https://github.com/wang-builds/cutword" target="_blank" rel="noopener">查看开源仓库与发行包</a>
-            </div>
-          </div>
-        </article>
+          <div class="project-body"><div><h3 class="project-title">CutWord 剪字 · 口播粗剪</h3><div class="pills"><span class="pill">Swift</span><span class="pill">Apple Silicon</span><span class="pill">SRT</span></div><ul class="bullets"><li>内置中文合成样片从 22.5 秒剪到 13.2 秒，导出 6 条字幕。可以对照被删掉的重录句和成片时间码。</li><li>付费试做先约定一条授权样片。核对必留语句、字幕时间和剪辑软件导入情况。</li></ul></div><div class="card-actions"><a class="link-btn solid" href="https://github.com/wang-builds/cutword/blob/main/docs/sample/README.md">核对时间码</a><a class="link-btn" href="https://github.com/wang-builds/cutword/blob/main/docs/sample/pilot.md">验收说明</a><a class="link-btn" href="mailto:a3152557994@gmail.com?subject=CutWord%20%E8%AF%95%E5%81%9A&amp;body=%E7%9B%AE%E5%89%8D%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%E7%9A%84%E6%AD%A5%E9%AA%A4%EF%BC%9A%0A%E6%AF%8F%E5%91%A8%E6%95%B0%E9%87%8F%E3%80%81%E6%97%B6%E9%95%BF%E5%92%8C%E8%AF%AD%E8%A8%80%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E7%9A%84%E5%89%AA%E8%BE%91%E8%BD%AF%E4%BB%B6%E5%8F%8A%E4%BA%A4%E4%BB%98%E6%A0%BC%E5%BC%8F%EF%BC%9A%0A%E9%AA%8C%E6%94%B6%E6%97%B6%E5%BF%85%E9%A1%BB%E4%BF%9D%E7%95%99%E7%9A%84%E5%86%85%E5%AE%B9%EF%BC%9A%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%EF%BC%9A">咨询试做</a></div></div></article>
 
         <article class="project-card" data-tracks="all crossborder">
-          <div class="project-media" data-zoom="assets/purescan.webp">
-            <img src="assets/purescan.webp" alt="PureScan 全球 174 区在架应用与竞品对比落地页截图" />
+          <div class="project-media" role="button" tabindex="0" aria-label="放大项目截图" data-zoom="assets/purescan.webp">
+            <img src="assets/purescan.webp" alt="PureScan 产品截图" />
             <span class="zoom-hint">点击放大</span>
           </div>
-          <div class="project-body">
-            <div>
-              <h3 class="project-title">PureScan / WaitCam &amp; Shopify GEO · 全球 174 区过审、支付闭环与独立站转化工具</h3>
-              <div class="pills">
-                <span class="pill pill-ok">App Store 174 区在架</span>
-                <span class="pill pill-ok">Apple 小企业计划获批</span>
-                <span class="pill">StoreKit 2 订阅/买断</span>
-                <span class="pill">Shopify OS 2.0 GEO</span>
-              </div>
-              <ul class="bullets">
-                <li><strong>独立过审上架与商业化支付闭环</strong>：独立跑通 4 款 iOS 工具全球 174 区上架、StoreKit 2 7 天免费试用年卡与 15 核心区分层买断定价、11 国本地化 ASO 及苹果小企业计划 15% 低抽成审核。</li>
-                <li><strong>Shopify 独立站差评转 FAQ / GEO 工作台</strong>：针对独立站转化痛点开源纯本地浏览器工具，自动将 1–3 星差评聚类生成 12 条 EN/DE/JP 消虑 Q&amp;A、FAQPage JSON-LD 与 <code>sections/faq-geo.liquid</code> 组件。</li>
-              </ul>
-            </div>
-            <div class="card-actions">
-              <a class="link-btn solid" href="https://wang-builds.github.io/shopify-faq-geo/" target="_blank" rel="noopener">打开 Shopify FAQ+GEO 工具</a>
-              <a class="link-btn" href="https://apps.apple.com/hk/app/id6837347918" target="_blank" rel="noopener">PureScan App Store 核验</a>
-              <a class="link-btn" href="https://apps.apple.com/hk/app/id6837624010" target="_blank" rel="noopener">WaitCam App Store 核验</a>
-            </div>
-          </div>
-        </article>
+          <div class="project-body"><div><h3 class="project-title">移动应用与商品问答</h3><div class="pills"><span class="pill">iOS</span><span class="pill">商品信息</span><span class="pill">Shopify</span></div><ul class="bullets"><li>配料照妖镜将包装上的配料表整理成便于查看的信息。下方有更多移动应用示例。</li><li>Shopify 问答工具用于整理商品评论里反复出现的问题。发布前逐条核对产品实际规格。</li></ul></div><div class="card-actions"><a class="link-btn solid" href="https://wang-builds.github.io/shopify-faq-geo/">试用问答工具</a><a class="link-btn" href="#apps">浏览移动应用</a></div></div></article>
       </div>
     </section>
 
-    <section id="apps" class="section">
-      <div class="section-head">
-        <h2 class="section-title">全球多平台官方审核上架矩阵</h2>
-        <span class="section-desc">覆盖 Apple App Store、Apify Store、Microsoft Edge 扩展与 Amazon KDP</span>
-      </div>
-
-      <div class="apps-grid">
-        <div class="app-card">
-          <div class="app-top">
-            <img src="assets/icon-purescan.webp" alt="PureScan 图标" />
-            <div>
-              <div class="app-name">PureScan 配料照妖镜</div>
-              <div class="app-ver">v1.0.3 · 174 区在架</div>
-            </div>
-          </div>
-          <p class="app-desc">离线拍照识别配料表避雷，接入 StoreKit 2 7 天免费试用年卡与 15 核心区分层买断，11 国本地化。</p>
-          <a class="app-link" href="https://apps.apple.com/hk/app/id6837347918" target="_blank" rel="noopener">App Store 商店核验 →</a>
-        </div>
-
-        <div class="app-card">
-          <div class="app-top">
-            <img src="assets/icon-cleanshield.webp" alt="CleanShield 图标" />
-            <div>
-              <div class="app-name">CleanShield 净盾隐私</div>
-              <div class="app-ver">v1.0.1 · 174 区在架</div>
-            </div>
-          </div>
-          <p class="app-desc">Safari 内容拦截与脱敏助手，真机多语言兼容性回归通过苹果审核。</p>
-          <a class="app-link" href="https://apps.apple.com/hk/app/id6836843272" target="_blank" rel="noopener">App Store 商店核验 →</a>
-        </div>
-
-        <div class="app-card">
-          <div class="app-top">
-            <img src="assets/icon-waitcam.webp" alt="WaitCam 图标" />
-            <div>
-              <div class="app-name">WaitCam 等片相机</div>
-              <div class="app-ver">v1.0.1 · 174 区在架</div>
-            </div>
-          </div>
-          <p class="app-desc">复古胶片延迟显影相机，15 核心区阶梯定价与欧美港台双语转化页。</p>
-          <a class="app-link" href="https://apps.apple.com/hk/app/id6837624010" target="_blank" rel="noopener">App Store 商店核验 →</a>
-        </div>
-
-        <div class="app-card">
-          <div class="app-top">
-            <img src="assets/icon-cupsnap.webp" alt="CupSnap 图标" />
-            <div>
-              <div class="app-name">CupSnap 贴一杯手账</div>
-              <div class="app-ver">v1.0.1 · 174 区在架</div>
-            </div>
-          </div>
-          <p class="app-desc">11 国本地化 ASO 与实拍饮品贴纸工具，完整跑通跨区商店元数据配置。</p>
-          <a class="app-link" href="https://apps.apple.com/hk/app/id6837625024" target="_blank" rel="noopener">App Store 商店核验 →</a>
-        </div>
-      </div>
-
-      <div class="platform-strip">
-        <div class="plat-item">
-          <h3>Apify 官方商店 · 海外竞品采集组件</h3>
-          <p>独立发布 store-radar-apify-actor 轻量 HTTP 采集组件，自动汇总海外应用商店竞品评分与差评缺口，获 Apify 开发者团队社区邀约。</p>
-        </div>
-        <div class="plat-item">
-          <h3>Microsoft Edge Add-ons · 官方过审扩展</h3>
-          <p>独立开发并上架 Edge Table Cleaner 网页表格一键清洗导出扩展，跑通浏览器插件权限安全审计。</p>
-        </div>
-        <div class="plat-item">
-          <h3>Amazon KDP &amp; Google Play Books 合规</h3>
-          <p>独立跑通美亚双书（Kindle + 纸书 + A+ 内容）全球审核与 Google Play 图书合作伙伴资质，熟悉海外平台审核机制。</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="background" class="section">
-      <div class="section-head">
-        <h2 class="section-title">核心技能清单、工作履历与教育背景</h2>
-        <span class="section-desc">时间线清晰可查，既能沉在一线搞定排障洗数，也能用自动化脚本降本提效</span>
-      </div>
-
+    <section id="apps" class="section"><div class="section-head"><h2 class="section-title">移动应用</h2><span class="section-desc">各地区商店的可下载情况不同，以下链接打开项目页面。</span></div><div class="apps-grid"><div class="app-card"><div class="app-top"><img src="assets/icon-purescan.webp" alt=""><div class="app-name">PureScan · 配料照妖镜</div></div><p class="app-desc">查看包装配料表和成分信息。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/purescan/">项目页面 →</a></div><div class="app-card"><div class="app-top"><img src="assets/icon-cleanshield.webp" alt=""><div class="app-name">CleanShield · 净盾</div></div><p class="app-desc">清理照片位置等隐私信息。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/clean-shield/">项目页面 →</a></div><div class="app-card"><div class="app-top"><img src="assets/icon-waitcam.webp" alt=""><div class="app-name">WaitCam · 等片相机</div></div><p class="app-desc">拍摄后等待 12 小时再看成片。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/waitcam/">项目页面 →</a></div><div class="app-card"><div class="app-top"><img src="assets/icon-cupsnap.webp" alt=""><div class="app-name">CupSnap · 贴一杯</div></div><p class="app-desc">记录饮品和咖啡的贴纸日历。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/cupsnap/">项目页面 →</a></div></div></section>
+    <section id="background" class="section"><div class="section-head"><h2 class="section-title">关于我</h2></div>
       <div class="two-col">
-        <div class="panel">
-          <h3>核心技术与业务价值</h3>
-          <div class="skill-row">
-            <div class="skill-k">AI 工作流与全栈提效</div>
-            <div class="skill-v">熟练搭建 Dify / Coze（扣子）知识库（RAG 切片调优）、n8n / Make 定时编排、影刀 RPA、Playwright 自动化与 MCP / Agent Skills；熟练运用 Cursor / Trae 结对全栈交付（React / Python / 小程序 / Swift），支持 DeepSeek / 豆包 / 通义千问办公网合规落地。</div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-k">数据分析、BI 与跨境 ERP</div>
-            <div class="skill-v">熟练使用标准 SQL（MySQL / PostgreSQL / SQLite）、Python（Pandas）清洗、Navicat 查库与 Power BI / 帆软 FineBI / 飞书仪表盘；熟悉领星/易仓 5 大运维动作、SP-API / Shopify 独立站（Liquid / SEO / GEO）及多平台后台核账。</div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-k">AIGC 视觉与售前交付</div>
-            <div class="skill-v">掌握 ComfyUI / 即梦 / 可灵 / Veo 首尾帧可控商业短片流、剪映/PR/CutWord 批剪与免版权 AI 配乐；兼具一线客户需求沟通、天级 HTML/Dify 交互 Demo 演示与 20+ 企业 IT 运维（Linux / Docker / 禅道 / Apifox / UU 远程 / 向日葵）闭环交付经验。</div>
-          </div>
-          <div class="skill-row">
-            <div class="skill-k">小程序、支付与服务器上云</div>
-            <div class="skill-v">亲手跑通微信 / 支付宝 / 抖音三端小程序提审、微信支付/支付宝双商户号与支付回调闭环、云服务器初始化、域名 DNS 解析、SSL/HTTPS 证书与 Nginx 部署，以及 Apple 174 区、腾讯云 WorkBuddy、Apify、Edge 等 7+ 平台官方审核流程。</div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3>工作经历（近 3 年连续深耕 · 实习转正晋升骨干）</h3>
-          <div class="exp-item">
-            <div class="exp-top">
-              <span class="exp-co">友诚电脑</span>
-              <span class="exp-time">2024.01 – 2026.11</span>
-            </div>
-            <div class="exp-role">IT 运维与实施工程师（实习转正 → 交付骨干 · 近 3 年）</div>
-            <p class="exp-desc"><strong>① 20+ 家企业一线 IT 运维兜底（2024.01 起）：</strong>大三顶岗实习表现优秀毕业直接留任转正，承接 20+ 家签约中小微企业驻场及远程桌面（向日葵 / ToDesk / UU 远程）IT 运维，覆盖批量装机升级、Win/Mac 命令行日志排障、共享打印报错（0x0000011b）、局域网压线布线与 IP/DNS/路由故障，沉淀高频排障 SOP 压缩停机时间。</p>
-            <p class="exp-desc" style="margin-top:8px;"><strong>② 升级客户软件实施与数据自动化提效 70%（2025.07 起）：</strong>升任核心交付骨干后主导客户基础进销存/ERP 本地及内网部署、权限配置与旧数据清洗迁移；针对客户手工对表痛点，通过 Excel（VLOOKUP/透视表）+ Python 批处理脚本 + 飞书多维表格搭建自动核账看板，帮重点客户将每周手工核账耗时压减约 70%。</p>
-            <p class="exp-desc" style="margin-top:8px;"><strong>③ 甲方沟通与 SOP 培训交付：</strong>直接对接签约企业行政/财务/业务负责人做需求澄清、方案讲解与售后闭环，编写 20+ 份带图操作与排障 SOP 手册，负责客户操作验收培训及新入职技术员带教。</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="edu-card">
-        <div>
-          <div class="edu-title">湖南工业职业技术学院（国家示范性公办高校 · 国家“双高计划”A档 / 高职“双一流”）· 互联网技术（计算机类 · 全日制统招）</div>
-          <div class="edu-sub">
-            主干课程涵盖 SQL 数据库、计算机网络、Java / C 语言程序设计、办公软件及硬件组装与局域网布线；在校任校机房助理管理员（维护 3 间机房 150+ 台电脑）兼学院计算机协会技术骨干，成绩专业前排，连续获校级一等奖学金。
-          </div>
-        </div>
-        <div class="exp-time">2021.09 – 2024.06</div>
+        <div class="panel"><h3>软件实施与技术服务</h3><p class="exp-desc">我做过 IT 运维、软件部署、用户答疑与操作培训，专业方向是工业互联网技术。工作中会先复现问题、核对输入，再和使用者一起验证解决办法。</p><p class="exp-desc">如果团队需要客户上线辅导、实施或技术服务人员，欢迎发来岗位、地点和典型客户场景。</p><div class="card-actions"><a class="link-btn solid" href="mailto:a3152557994@gmail.com?subject=%E8%BD%AF%E4%BB%B6%E5%AE%9E%E6%96%BD%E4%B8%8E%E5%AE%A2%E6%88%B7%E5%9F%B9%E8%AE%AD&amp;body=%E5%85%AC%E5%8F%B8%E4%B8%8E%E5%B2%97%E4%BD%8D%E9%93%BE%E6%8E%A5%EF%BC%9A%0A%E5%B7%A5%E4%BD%9C%E5%9F%8E%E5%B8%82%E3%80%81%E5%87%BA%E5%B7%AE%E5%AE%89%E6%8E%92%EF%BC%9A%0A%E4%B8%BB%E8%A6%81%E5%AE%A2%E6%88%B7%E5%92%8C%E4%B8%8A%E7%BA%BF%E5%9C%BA%E6%99%AF%EF%BC%9A">聊聊岗位</a><a class="link-btn" href="https://github.com/a3152557994-ship-it">个人 GitHub</a></div></div>
+        <div class="panel"><h3>付费试做</h3><p class="exp-desc">可以先核对一种订单异常，或试剪一条口播。先确认验收样本、费用、交期与修改范围，再决定是否扩大到批量处理。</p><p class="exp-desc">首次来信请描述问题，无需附原始订单、客户身份信息或未公开素材。</p><div class="card-actions"><a class="link-btn solid" href="mailto:a3152557994@gmail.com?subject=CrossFlow%20%E5%AF%B9%E8%B4%A6%E8%AF%95%E5%81%9A&amp;body=%E8%AE%A2%E5%8D%95%E6%9D%A5%E8%87%AA%E5%93%AA%E4%BA%9B%E7%B3%BB%E7%BB%9F%EF%BC%9F%0A%E5%93%AA%E4%BA%9B%E5%BC%82%E5%B8%B8%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%EF%BC%9F%0A%E5%B8%8C%E6%9C%9B%E5%A6%82%E4%BD%95%E5%A4%8D%E6%A0%B8%E7%BB%93%E6%9E%9C%EF%BC%9F%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%E5%92%8C%E6%9C%9F%E6%9C%9B%E6%97%A5%E6%9C%9F%EF%BC%9A%0A%E8%AF%B7%E6%9A%82%E5%8B%BF%E5%8F%91%E9%80%81%E7%9C%9F%E5%AE%9E%E5%AE%A2%E6%88%B7%E8%B5%84%E6%96%99%E3%80%82">订单核对</a><a class="link-btn" href="mailto:a3152557994@gmail.com?subject=CutWord%20%E8%AF%95%E5%81%9A&amp;body=%E7%9B%AE%E5%89%8D%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%E7%9A%84%E6%AD%A5%E9%AA%A4%EF%BC%9A%0A%E6%AF%8F%E5%91%A8%E6%95%B0%E9%87%8F%E3%80%81%E6%97%B6%E9%95%BF%E5%92%8C%E8%AF%AD%E8%A8%80%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E7%9A%84%E5%89%AA%E8%BE%91%E8%BD%AF%E4%BB%B6%E5%8F%8A%E4%BA%A4%E4%BB%98%E6%A0%BC%E5%BC%8F%EF%BC%9A%0A%E9%AA%8C%E6%94%B6%E6%97%B6%E5%BF%85%E9%A1%BB%E4%BF%9D%E7%95%99%E7%9A%84%E5%86%85%E5%AE%B9%EF%BC%9A%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%EF%BC%9A">口播粗剪</a></div></div>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <span>贺洋 · 可现场演示所有项目源码、自动化单测与线上沙盒</span>
-      <span>电话：13272336951 &nbsp;|&nbsp; 邮箱：3152557994@qq.com</span>
-    </div>
-  </footer>
-
+  <footer><div class="container footer-inner"><a href="https://github.com/wang-builds">Wang Builds · GitHub</a><a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a></div></footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大预览图">
-    <img id="lightbox-img" src="" alt="项目高清大图" />
+    <img id="lightbox-img" src="assets/lines.png" alt="项目高清大图" />
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     const trackSummaries = {
-      all: "<strong>全部成品总览</strong>：覆盖企业 ERP SQL 对账、长文档防幻觉审查、离线音视频批剪以及全球 174 区出海工具矩阵，可直接点开沙盒验货。",
-      ai: "<strong>AI 自动化与 Agent 视角</strong>：重点查看 CrossFlow-Agent（Dify DSL + n8n + 飞书告警）、DocAudit-Agent（MCP 86/100 防幻觉引擎）与 CutWord 无头 CLI。",
-      crossborder: "<strong>跨境电商 ERP 与出海视角</strong>：重点查看 CrossFlow-Agent 多平台订单/运费 SQL 风控看板、Shopify 差评转 FAQ/GEO 工作台，以及全球 174 区过审、分层定价与 Apify 竞品采集。",
-      ops: "<strong>软件实施 / 测试 QA / IT 运维视角</strong>：重点查看 CrossFlow 实施导库 SQL 对账（12/12 单测）、DocAudit 48 份边界陷阱测试集（39/39 单测）与真实机房/电脑网络排障履历。"
+      all: "每个案例都附有复核方法。可先使用模拟数据，无需提供客户文件。",
+      ai: "试试核对合同金额，或检查重录后的字幕时间。",
+      crossborder: "从订单对账和商品问答了解电商工作中的两个具体问题。",
+      ops: "先让操作员找到异常，再请对方独立复查。"
     };
-
     const buttons = document.querySelectorAll(".track-btn");
     const cards = document.querySelectorAll(".project-card");
     const summaryEl = document.getElementById("track-summary");
@@ -999,7 +754,7 @@
     buttons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const track = btn.dataset.track;
-        buttons.forEach((b) => b.classList.toggle("active", b === btn));
+        buttons.forEach(b => {b.classList.toggle("active", b === btn); b.setAttribute("aria-pressed", String(b === btn));});
         summaryEl.innerHTML = trackSummaries[track] || trackSummaries.all;
         cards.forEach((card) => {
           const list = (card.dataset.tracks || "").split(" ");
@@ -1032,6 +787,7 @@
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
     document.querySelectorAll("[data-zoom]").forEach((el) => {
+      el.addEventListener("keydown", e => { if (e.key==="Enter" || e.key===" ") { e.preventDefault(); el.click(); } });
       el.addEventListener("click", () => {
         lightboxImg.src = el.dataset.zoom;
         lightbox.classList.add("open");
