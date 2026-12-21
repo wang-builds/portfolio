@@ -2,6 +2,16 @@
 
 [打开作品集](https://wang-builds.github.io/portfolio/)
 
+## [岗位实操与复测说明](cases/README.md)
+
+- [门店上线验收与客户培训](https://wang-builds.github.io/portfolio/work/#launch) · 更正装箱数量、试卖退货、让操作员独立复做。
+- [售后工单排查](https://wang-builds.github.io/portfolio/work/#support) · 五种物流场景，区分仓库与承运商的记录。
+- [现场营运交班](https://wang-builds.github.io/portfolio/work/#shift) · 商场、餐厅和租后服务的分派、回访与交接。
+
+以上为个人模拟作品，可在手机上操作并下载记录。
+
+## 工具项目
+
 - [CrossFlow 订单核对](https://wang-builds.github.io/crossflow-agent/) · 在一笔订单中区分多商品与重复导单。
 - [DocAudit 文档检查](https://wang-builds.github.io/docaudit-agent/) · 对照问题样本与正常样本。
 - [CutWord 剪字](https://github.com/wang-builds/cutword/blob/main/docs/sample/README.md) · 按时间码复核粗剪与字幕。
