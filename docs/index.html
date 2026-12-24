@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>贺洋 · 软件实施、客户培训与工具开发</title>
-  <meta name="description" content="看订单核对、文档检查和口播剪辑的实际演示，了解我的实施、培训和定制服务。" />
+  <title>贺洋的作品集 | 软件实施、客户培训与技术支持</title>
+  <meta name="description" content="我是贺洋。这里有我修过的安装说明、给店员的操作练习、订单对账和剪辑工具。欢迎聊岗位或合作。" />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -37,7 +37,7 @@
       overflow-x: hidden;
       width: 100%;
     }
-    .hero-grid > *, .kpi-grid > *, .project-card > *, .apps-grid > *, .platform-strip > *, .two-col > * {
+    .hero-grid > *, .project-card > *, .apps-grid > *, .platform-strip > *, .two-col > * {
       min-width: 0;
     }
 
@@ -74,13 +74,6 @@
       color: var(--ink);
       font-size: 16px;
     }
-    .brand-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--ok);
-      box-shadow: 0 0 0 3px var(--ok-soft);
-    }
     .nav-links {
       display: flex;
       align-items: center;
@@ -92,130 +85,47 @@
     .nav-links a { color: var(--ink-body); }
     .nav-links a:hover { color: var(--accent); text-decoration: none; }
 
-    /* Hero */
-    .hero {
-      background: #0f253c;
-      color: #ffffff;
-      padding: 44px 0 40px;
-      border-bottom: 1px solid #1e3a5f;
+    .hero {background:#fffdf7;border-bottom:1px solid #e0e4df;padding:44px 0 36px}
+    .hero-grid {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:42px}
+    .hero h1 {font-size:clamp(29px,3.6vw,43px);letter-spacing:-.04em;line-height:1.35;color:#122f32}
+    .hero p {color:#2b424a;max-width:42em;font-size:17px;line-height:1.85;margin-top:12px}
+    .hero a, .byline a,.story a,.intro-links a,.work-list strong,.service-links a {color:#056252;text-underline-offset:4px;text-decoration:underline}
+    .hero a:hover,.story a:hover,.service-links a:hover{color:#124778}
+    .hero .byline{font-size:15px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;margin-top:17px}
+    .byline button{font:inherit;color:#496065;cursor:pointer;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;min-height:42px}
+    .avatar-card{width:132px;height:168px;border-radius:10px;overflow:hidden}
+    .avatar-card img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+    .intro-links{display:flex;gap:16px 24px;align-items:center;flex-wrap:wrap;font-weight:600;margin-top:16px}
+    .intro-links a{padding:7px 0}
+    .story{border-left:3px solid #b58b49;padding-left:18px;max-width:49em;margin:26px 0 8px}
+    .story h2{font-size:19px;margin-bottom:6px}
+    .story p{color:#374e58;line-height:1.8;font-size:16px}
+    .story p+p{margin-top:7px}
+    .story .byline{display:flex;gap:12px;flex-wrap:wrap;font-size:14px}
+    .service-links{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:14px;font-weight:600;font-size:15px}
+    #background .panel h3{font-size:20px;margin-bottom:6px}
+    #background .exp-desc{font-size:15.5px;line-height:1.8;margin:8px 0}
+    #background{padding:24px 0 8px;margin-bottom:28px}
+    .project-card .card-actions a {min-height:40px}
+    [id]{scroll-margin-top:76px}
+    :focus-visible{outline:3px solid #177a70;outline-offset:4px}
+    .nav-links a{min-height:40px;display:inline-flex;align-items:center}
+    @media(max-width:650px){
+      .hero .avatar-card{display:none}
+      .hero .hero-grid{grid-template-columns:1fr}
+      .hero .intro-links{gap:6px 20px;font-size:15px}
+      .hero p{font-size:16px;margin-top:10px}
+      .hero .byline{gap:0 13px;margin-top:7px;font-size:14px}
+      .story{margin-top:22px;padding-left:12px}
+      .story p{font-size:15.5px}
+      .story h2{font-size:18px}
+      .topbar .nav-links{display:flex;font-size:14px;gap:16px}
+      .nav-links a.optional{display:none}
+      .topbar-inner{gap:8px}
+      .container .topbar-inner{min-height:52px}
+      .brand span{font-size:14px}
     }
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 32px;
-      align-items: center;
-    }
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12.5px;
-      font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #e2e8f0;
-    }
-    .hero h1 {
-      font-size: clamp(23px, 3.2vw, 33px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.26;
-      color: #ffffff;
-      text-wrap: balance;
-    }
-    .hero-sub {
-      margin-top: 12px;
-      font-size: 15.5px;
-      color: #cbd5e1;
-      max-width: 720px;
-      line-height: 1.65;
-    }
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 22px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      min-height: 44px;
-      padding: 0 18px;
-      border-radius: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
-    }
-    .btn:hover { text-decoration: none; }
-    .btn-primary {
-      background: #ffffff;
-      color: #0f253c;
-    }
-    .btn-primary:hover { background: #e8f1fa; }
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: #ffffff;
-      border-color: rgba(255, 255, 255, 0.28);
-    }
-    .btn-ghost:hover { background: rgba(255, 255, 255, 0.16); }
-
-    .contact-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 18px;
-    }
-    .copy-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-height: 36px;
-      padding: 4px 12px;
-      border-radius: 7px;
-      background: rgba(15, 76, 129, 0.45);
-      border: 1px solid rgba(147, 197, 253, 0.3);
-      color: #e2e8f0;
-      font-size: 13.5px;
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .copy-chip:hover { background: rgba(15, 76, 129, 0.7); }
-    .copy-hint {
-      font-size: 11.5px;
-      color: #93c5fd;
-      padding-left: 6px;
-      border-left: 1px solid rgba(255, 255, 255, 0.22);
-    }
-
-    .avatar-card {
-      width: 132px;
-      height: 168px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.28);
-      background: #1e3a5f;
-      flex-shrink: 0;
-    }
-    .avatar-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center top;
-      display: block;
-    }
-
+    @media(max-width:370px){.topbar .nav-links{gap:10px;font-size:13px}}
     /* Section Layout */
     main { padding: 32px 0 64px; }
     .section { margin-bottom: 44px; }
@@ -238,39 +148,6 @@
       color: var(--ink-muted);
     }
 
-    /* KPI Strip */
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-    }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-    }
-    .kpi-val {
-      font-size: 26px;
-      font-weight: 800;
-      color: var(--accent);
-      line-height: 1.2;
-    }
-    .kpi-lbl {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--ink);
-      margin-top: 6px;
-    }
-    .kpi-sub {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin-top: 3px;
-      line-height: 1.45;
-    }
-
-    /* Track Filter Tabs */
     .track-bar {
       display: flex;
       flex-wrap: wrap;
@@ -605,8 +482,7 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 900px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .project-card { grid-template-columns: 1fr; }
+        .project-card { grid-template-columns: 1fr; }
       .project-media { border-right: none; border-bottom: 1px solid var(--border); }
       .apps-grid { grid-template-columns: repeat(2, 1fr); }
       .platform-strip { grid-template-columns: 1fr; }
@@ -619,32 +495,17 @@
       .hero { padding: 26px 0; }
       .hero-grid { grid-template-columns: 1fr; gap: 18px; }
       .avatar-card { width: 92px; height: 116px; order: -1; }
-      .kpi-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .kpi-card { padding: 13px; }
-      .kpi-val { font-size: 20px; }
-      .apps-grid { grid-template-columns: 1fr; }
+        .apps-grid { grid-template-columns: 1fr; }
       .project-body { padding: 16px; }
-      .btn { width: 100%; }
-      .copy-chip { width: 100%; justify-content: space-between; }
     }
     .card-actions{margin-top:16px}
-    .contact-bar a{text-decoration:none}
-    .hero h1{font-size:clamp(28px,4.35vw,55px);line-height:1.28}
     .track-summary {line-height:1.6}
-    .project-title,.exp-desc,.hero-sub,.kpi-sub{overflow-wrap:anywhere}
+    .project-title,.exp-desc{overflow-wrap:anywhere}
     .app-card,.project-body,.panel,.hero-grid>*{min-width:0}
-    @media(max-width:650px){.hero h1{font-size:clamp(24px,6.9vw,34px)}.avatar-card{display:none}.hero-grid{grid-template-columns:1fr}.topbar-inner{flex-wrap:wrap}.hero{padding:26px 0}.hero-actions{gap:9px}.hero-badges{gap:6px}.copy-chip{justify-content:center}}
-    #proof{padding-top:28px}
-    @media(max-width:650px){
-      .hero-actions,.contact-bar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-      .hero-actions .btn-primary,.contact-bar button{grid-column:1/-1}
-      .hero-actions .btn,.contact-bar .copy-chip{padding:7px 5px;width:100%;min-height:42px;justify-content:center}
-      .contact-bar button.copy-chip{background:none;border-color:transparent;color:#cfe4f6;font-size:13px}
-      .hero .contact-bar{margin-top:8px}
-      .hero{padding-bottom:14px}
-      .hero-sub{text-wrap:pretty}
-    }
-    .practice{padding:30px 0 4px}
+    .container{max-width:1010px}
+    main.container{padding-top:1px}
+    body{background:#f7f9f8}
+    .practice{padding:24px 0 4px}
     .work-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
     .work-list a{display:flex;flex-direction:column;gap:6px;border-radius:12px;background:white;padding:18px;border:1px solid var(--border);text-decoration:none}
     .work-list a:hover,.work-list a:focus-visible{border-color:var(--ok)}
@@ -659,14 +520,13 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>贺洋 · 软件实施与工具开发</span>
+        <span>贺洋 · Yang He</span>
       </div>
       <nav class="nav-links" aria-label="页面导航">
-        <a href="#proof">案例复核</a>
-        <a href="#projects">项目演示</a>
-        <a href="#apps">移动应用</a>
-        <a href="#background">关于我</a>
+        <a href="#work">实操</a>
+        <a href="#projects">工具</a>
+        <a href="#apps" class="optional">应用</a>
+        <a href="#background">合作</a>
       </nav>
     </div>
   </header>
@@ -674,19 +534,11 @@
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <div class="hero-badges"><span class="hero-pill">软件实施与客户培训</span><span class="hero-pill">接受项目合作</span></div>
-        <h1>应发 8 件，实发 8 件，<br>为什么还会发错？</h1>
-        <p class="hero-sub">我是贺洋，做软件实施和客户培训。试着核对两张模拟表，找出少发和多发的订单。</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="https://wang-builds.github.io/crossflow-agent/check.html">打开两张表 →</a>
-          <a class="btn btn-ghost" href="https://github.com/a3152557994-ship-it/a3152557994-ship-it/blob/main/crossflow/training.pdf">看一页培训材料</a>
-          <a class="btn btn-ghost" href="work/#launch">看岗位实操</a>
-        </div>
-        <div class="contact-bar">
-          <a class="copy-chip" href="mailto:a3152557994@gmail.com?subject=%E8%BD%AF%E4%BB%B6%E5%AE%9E%E6%96%BD%E4%B8%8E%E5%AE%A2%E6%88%B7%E5%9F%B9%E8%AE%AD&amp;body=%E5%85%AC%E5%8F%B8%E4%B8%8E%E5%B2%97%E4%BD%8D%E9%93%BE%E6%8E%A5%EF%BC%9A%0A%E5%B7%A5%E4%BD%9C%E5%9F%8E%E5%B8%82%E3%80%81%E5%87%BA%E5%B7%AE%E5%AE%89%E6%8E%92%EF%BC%9A%0A%E4%B8%BB%E8%A6%81%E5%AE%A2%E6%88%B7%E5%92%8C%E4%B8%8A%E7%BA%BF%E5%9C%BA%E6%99%AF%EF%BC%9A">联系我聊岗位</a>
-          <a class="copy-chip" href="mailto:a3152557994@gmail.com?subject=CrossFlow%20%E5%AF%B9%E8%B4%A6%E8%AF%95%E5%81%9A&amp;body=%E8%AE%A2%E5%8D%95%E6%9D%A5%E8%87%AA%E5%93%AA%E4%BA%9B%E7%B3%BB%E7%BB%9F%EF%BC%9F%0A%E5%93%AA%E4%BA%9B%E5%BC%82%E5%B8%B8%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%EF%BC%9F%0A%E5%B8%8C%E6%9C%9B%E5%A6%82%E4%BD%95%E5%A4%8D%E6%A0%B8%E7%BB%93%E6%9E%9C%EF%BC%9F%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%E5%92%8C%E6%9C%9F%E6%9C%9B%E6%97%A5%E6%9C%9F%EF%BC%9A%0A%E8%AF%B7%E6%9A%82%E5%8B%BF%E5%8F%91%E9%80%81%E7%9C%9F%E5%AE%9E%E5%AE%A2%E6%88%B7%E8%B5%84%E6%96%99%E3%80%82">咨询对账试做</a>
-          <button type="button" class="copy-chip" data-copy="a3152557994@gmail.com">a3152557994@gmail.com · 复制</button>
-        </div>
+        <h1>你好，我是贺洋。</h1>
+        <p>我做过 IT 运维和软件部署，正在找软件实施、客户培训或技术支持的工作。</p>
+        <p>我也做了两个小工具。一个用来核对仓库发货表，另一个让你对着文字剪掉口播里说错的那一句。</p>
+        <div class="intro-links"><a href="work/#launch">看我怎么带店员试用</a><a href="#background">聊聊项目合作</a></div>
+        <div class="byline"><a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a><button type="button" data-copy="a3152557994@gmail.com">复制邮箱</button></div>
       </div>
       <div class="avatar-card">
         <img src="assets/avatar.webp" alt="贺洋职场形象照" />
@@ -695,10 +547,15 @@
   </section>
 
   <main class="container">
+    <section id="proof" class="story">
+      <h2>有一次，我在安装说明里绕了个圈</h2>
+      <p>我想看 DataEase 怎么安装，点开安装指南，却到了文档首页。简体和繁体版一共三个链接，都得让人再找一遍。</p>
+      <p>我把链接改成直达对应步骤，重新点了一遍。项目维护者采纳了修改。<a href="https://github.com/dataease/dataease/pull/20385">查看合并记录 ↗</a></p>
+    </section>
     <section class="practice" id="work" aria-labelledby="prac-label">
       <div class="section-head">
-        <h2 class="section-title" id="prac-label">岗位实操</h2>
-        <span class="section-desc">三组模拟业务，可操作、回退并导出记录</span>
+        <h2 class="section-title" id="prac-label">我怎么处理这些问题</h2>
+        <span class="section-desc">三个个人模拟案例，点进去试一遍就能导出记录。</span>
       </div>
       <div class="work-list">
         <a href="work/#launch"><span>01　实施与培训</span><b>燕麦奶为什么少了 4 盒？</b><p>核对箱规，模拟试卖、退货和重复提交，再让店员换一种商品复做。</p><strong>打开上线验收单 →</strong></a>
@@ -706,21 +563,27 @@
         <a href="work/#shift"><span>03　现场营运</span><b>活动券到底扣了几次？</b><p>分派客诉、核实回执，安排下一班回访。可切换餐厅与租后服务。</p><strong>模拟交班 →</strong></a>
       </div>
     </section>
-    <section id="proof" class="section">
-      <div class="section-head">
-        <h2 class="section-title">从总数到原单</h2>
-        <span class="section-desc">CrossFlow · 模拟数据，可查看原表行号</span>
-      </div>
-      <div class="kpi-grid">
-        <div class="kpi-card"><div class="kpi-val">01</div><div class="kpi-lbl">先看总量</div><div class="kpi-sub">订单表合计 8 件，发货表也有 8 件。数量相等，仍要逐单对照。</div></div>
-        <div class="kpi-card"><div class="kpi-val">02</div><div class="kpi-lbl">找出差异</div><div class="kpi-sub">白色台灯在 A-031 少发 1 件，在 A-032 多发 1 件。</div></div>
-        <div class="kpi-card"><div class="kpi-val">03</div><div class="kpi-lbl">核对拆包</div><div class="kpi-sub">A-033 的两行分别是 1 件和 3 件，正好等于应发 4 件。</div></div>
-        <div class="kpi-card"><div class="kpi-val">04</div><div class="kpi-lbl">交接复核</div><div class="kpi-sub">导出带原行号的核对表。先查运单和补发记录，再决定是否补发。</div></div>
+    <section id="background" class="section">
+      <div class="section-head"><h2 class="section-title">联系我</h2><span class="section-desc">第一封邮件说个例子就好，请勿附客户资料或原片。</span></div>
+      <div class="two-col">
+        <div class="panel" id="hire">
+          <h3>如果你在招人</h3>
+          <p class="exp-desc">我想和使用软件的人一起把问题弄明白。从上线前核数据，到教店员独立做一遍，再到上线后排查错单，这些都是我想做的工作。</p>
+          <p class="exp-desc">可以发个岗位链接，或告诉我团队最近经常遇到什么问题。</p>
+          <div class="service-links"><a href="mailto:a3152557994@gmail.com?subject=软件实施与客户培训岗位">聊聊岗位</a><a href="https://github.com/a3152557994-ship-it/a3152557994-ship-it/blob/main/crossflow/training.pdf">一页培训示例</a></div>
+        </div>
+        <div class="panel" id="services">
+          <h3>需要我帮忙做一件事？</h3>
+          <p class="exp-desc"><b>核对订单</b>　按一家店的规则，交一张能追到原表行号的差异表和一页操作说明。</p>
+          <p class="exp-desc"><b>剪一条口播</b>　交一版粗剪视频、同步字幕和需要你确认的词句清单。</p>
+          <p class="exp-desc">先谈好费用、交期和修改范围，再开始。</p>
+          <div class="service-links"><a href="mailto:a3152557994@gmail.com?subject=CrossFlow%20对账合作">聊订单核对</a><a href="mailto:a3152557994@gmail.com?subject=CutWord%20口播试剪">聊口播试剪</a></div>
+        </div>
       </div>
     </section>
     <section id="projects" class="section">
       <div class="section-head">
-        <h2 class="section-title">项目演示</h2><span class="section-desc">点击图片放大，或直接打开演示和样本</span>
+        <h2 class="section-title">我做的工具</h2><span class="section-desc">点击图片放大，或直接打开演示和样本</span>
       </div>
       <div class="track-bar" role="group" aria-label="按用途查看">
         <button class="track-btn active" aria-pressed="true" data-track="all">全部项目</button>
@@ -735,7 +598,7 @@
             <img src="assets/shipping.png" alt="应发和实发合计都是 8 件，按订单显示两处数量差异" />
             <span class="zoom-hint">点击放大</span>
           </div>
-          <div class="project-body"><div><h3 class="project-title">CrossFlow · 订单核对与培训</h3><div class="pills"><span class="pill">Python</span><span class="pill">SQLite</span><span class="pill">CSV</span></div><ul class="bullets"><li>粘贴订单与仓库明细，按店铺、订单号和商品编码核对数量。</li><li>也可打开订单演示，对照尾号 009 的重复记录与尾号 008 的退款发货冲突。</li></ul></div><div class="card-actions"><a class="link-btn solid" href="https://wang-builds.github.io/crossflow-agent/check.html">核对发货</a><a class="link-btn" href="https://wang-builds.github.io/crossflow-agent/">订单演示</a><a class="link-btn" href="https://github.com/wang-builds/crossflow-agent/tree/main/tests">查看测试</a><a class="link-btn" href="mailto:a3152557994@gmail.com?subject=CrossFlow%20%E5%AF%B9%E8%B4%A6%E8%AF%95%E5%81%9A&amp;body=%E8%AE%A2%E5%8D%95%E6%9D%A5%E8%87%AA%E5%93%AA%E4%BA%9B%E7%B3%BB%E7%BB%9F%EF%BC%9F%0A%E5%93%AA%E4%BA%9B%E5%BC%82%E5%B8%B8%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%EF%BC%9F%0A%E5%B8%8C%E6%9C%9B%E5%A6%82%E4%BD%95%E5%A4%8D%E6%A0%B8%E7%BB%93%E6%9E%9C%EF%BC%9F%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%E5%92%8C%E6%9C%9F%E6%9C%9B%E6%97%A5%E6%9C%9F%EF%BC%9A%0A%E8%AF%B7%E6%9A%82%E5%8B%BF%E5%8F%91%E9%80%81%E7%9C%9F%E5%AE%9E%E5%AE%A2%E6%88%B7%E8%B5%84%E6%96%99%E3%80%82">咨询试做</a></div></div></article>
+          <div class="project-body"><div><h3 class="project-title">CrossFlow · 订单核对与培训</h3><div class="pills"><span class="pill">Python</span><span class="pill">SQLite</span><span class="pill">CSV</span></div><ul class="bullets"><li>粘贴订单与仓库明细，按店铺、订单号和商品编码核对数量。</li><li>也可打开订单演示，对照尾号 009 的重复记录与尾号 008 的退款发货冲突。</li></ul></div><div class="card-actions"><a class="link-btn solid" href="https://wang-builds.github.io/crossflow-agent/check.html">打开两张表核对发货</a><a class="link-btn" href="https://wang-builds.github.io/crossflow-agent/">订单演示</a><a class="link-btn" href="https://github.com/wang-builds/crossflow-agent/tree/main/tests">查看测试</a><a class="link-btn" href="mailto:a3152557994@gmail.com?subject=CrossFlow%20%E5%AF%B9%E8%B4%A6%E8%AF%95%E5%81%9A">联系我</a></div></div></article>
 
         <article class="project-card" data-tracks="all ai ops">
           <div class="project-media" role="button" tabindex="0" aria-label="放大项目截图" data-zoom="assets/grouped.png">
@@ -749,7 +612,7 @@
             <img src="assets/cutword.webp" alt="CutWord 剪字原生离线音视频自动批剪界面截图" />
             <span class="zoom-hint">点击放大</span>
           </div>
-          <div class="project-body"><div><h3 class="project-title">CutWord 剪字 · 口播粗剪</h3><div class="pills"><span class="pill">Swift</span><span class="pill">Apple Silicon</span><span class="pill">SRT</span></div><ul class="bullets"><li>对照真人演讲中四处易误剪片段和中文模拟台词，检查强调、转折和重录。修正已进入 <a href="https://github.com/wang-builds/cutword/releases/tag/v1.1.1-rc.1">1.1.1 预览版</a>，正式版 1.1.0 暂未包含。</li><li>付费试做先约定一条授权样片。核对必留语句、字幕时间和剪辑软件导入情况。</li></ul></div><div class="card-actions"><a class="link-btn solid" href="https://github.com/wang-builds/cutword/blob/main/docs/sample/speech.md">查看误剪复测</a><a class="link-btn" href="https://github.com/wang-builds/cutword/blob/main/docs/sample/pilot.md">验收说明</a><a class="link-btn" href="mailto:a3152557994@gmail.com?subject=CutWord%20%E8%AF%95%E5%81%9A&amp;body=%E7%9B%AE%E5%89%8D%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%E7%9A%84%E6%AD%A5%E9%AA%A4%EF%BC%9A%0A%E6%AF%8F%E5%91%A8%E6%95%B0%E9%87%8F%E3%80%81%E6%97%B6%E9%95%BF%E5%92%8C%E8%AF%AD%E8%A8%80%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E7%9A%84%E5%89%AA%E8%BE%91%E8%BD%AF%E4%BB%B6%E5%8F%8A%E4%BA%A4%E4%BB%98%E6%A0%BC%E5%BC%8F%EF%BC%9A%0A%E9%AA%8C%E6%94%B6%E6%97%B6%E5%BF%85%E9%A1%BB%E4%BF%9D%E7%95%99%E7%9A%84%E5%86%85%E5%AE%B9%EF%BC%9A%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%EF%BC%9A">咨询试做</a></div></div></article>
+          <div class="project-body"><div><h3 class="project-title">CutWord 剪字 · 口播粗剪</h3><div class="pills"><span class="pill">Swift</span><span class="pill">Apple Silicon</span><span class="pill">SRT</span></div><ul class="bullets"><li>对照真人演讲中四处易误剪片段和中文模拟台词，检查强调、转折和重录。修正已进入 <a href="https://github.com/wang-builds/cutword/releases/tag/v1.1.1-rc.1">1.1.1 预览版</a>，正式版 1.1.0 暂未包含。</li><li>付费试做先约定一条授权样片。核对必留语句、字幕时间和剪辑软件导入情况。</li></ul></div><div class="card-actions"><a class="link-btn solid" href="https://github.com/wang-builds/cutword/blob/main/docs/sample/speech.md">查看误剪复测</a><a class="link-btn" href="https://github.com/wang-builds/cutword/blob/main/docs/sample/pilot.md">验收说明</a><a class="link-btn" href="mailto:a3152557994@gmail.com?subject=CutWord%20%E8%AF%95%E5%81%9A">联系我</a></div></div></article>
 
         <article class="project-card" data-tracks="all crossborder">
           <div class="project-media" role="button" tabindex="0" aria-label="放大项目截图" data-zoom="assets/purescan.webp">
@@ -761,14 +624,8 @@
     </section>
 
     <section id="apps" class="section"><div class="section-head"><h2 class="section-title">移动应用</h2><span class="section-desc">各地区商店的可下载情况不同，以下链接打开项目页面。</span></div><div class="apps-grid"><div class="app-card"><div class="app-top"><img src="assets/icon-purescan.webp" alt=""><div class="app-name">PureScan · 配料照妖镜</div></div><p class="app-desc">查看包装配料表和成分信息。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/purescan/">项目页面 →</a></div><div class="app-card"><div class="app-top"><img src="assets/icon-cleanshield.webp" alt=""><div class="app-name">CleanShield · 净盾</div></div><p class="app-desc">清理照片位置等隐私信息。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/clean-shield/">项目页面 →</a></div><div class="app-card"><div class="app-top"><img src="assets/icon-waitcam.webp" alt=""><div class="app-name">WaitCam · 等片相机</div></div><p class="app-desc">拍摄后等待 12 小时再看成片。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/waitcam/">项目页面 →</a></div><div class="app-card"><div class="app-top"><img src="assets/icon-cupsnap.webp" alt=""><div class="app-name">CupSnap · 贴一杯</div></div><p class="app-desc">记录饮品和咖啡的贴纸日历。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/cupsnap/">项目页面 →</a></div></div></section>
-    <section id="background" class="section"><div class="section-head"><h2 class="section-title">关于我</h2></div>
-      <div class="two-col">
-        <div class="panel"><h3>软件实施与技术服务</h3><p class="exp-desc">我做过 IT 运维、软件部署、用户答疑与操作培训，专业方向是工业互联网技术。工作中会先复现问题、核对输入，再和使用者一起验证解决办法。</p><p class="exp-desc">我修正了安装文档中三处能打开却找不到步骤的链接。<a href="https://github.com/dataease/dataease/pull/20385">查看 DataEase 已合并的修复</a>。</p><div class="card-actions"><a class="link-btn solid" href="mailto:a3152557994@gmail.com?subject=%E8%BD%AF%E4%BB%B6%E5%AE%9E%E6%96%BD%E4%B8%8E%E5%AE%A2%E6%88%B7%E5%9F%B9%E8%AE%AD&amp;body=%E5%85%AC%E5%8F%B8%E4%B8%8E%E5%B2%97%E4%BD%8D%E9%93%BE%E6%8E%A5%EF%BC%9A%0A%E5%B7%A5%E4%BD%9C%E5%9F%8E%E5%B8%82%E3%80%81%E5%87%BA%E5%B7%AE%E5%AE%89%E6%8E%92%EF%BC%9A%0A%E4%B8%BB%E8%A6%81%E5%AE%A2%E6%88%B7%E5%92%8C%E4%B8%8A%E7%BA%BF%E5%9C%BA%E6%99%AF%EF%BC%9A">聊聊岗位</a><a class="link-btn" href="https://github.com/a3152557994-ship-it">个人 GitHub</a></div></div>
-        <div class="panel"><h3>付费试做</h3><p class="exp-desc">可以先核对一种订单异常，或试剪一条口播。先确认验收样本、费用、交期与修改范围，再决定是否扩大到批量处理。</p><p class="exp-desc">首次来信请描述问题，无需附原始订单、客户身份信息或未公开素材。</p><div class="card-actions"><a class="link-btn solid" href="mailto:a3152557994@gmail.com?subject=CrossFlow%20%E5%AF%B9%E8%B4%A6%E8%AF%95%E5%81%9A&amp;body=%E8%AE%A2%E5%8D%95%E6%9D%A5%E8%87%AA%E5%93%AA%E4%BA%9B%E7%B3%BB%E7%BB%9F%EF%BC%9F%0A%E5%93%AA%E4%BA%9B%E5%BC%82%E5%B8%B8%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%EF%BC%9F%0A%E5%B8%8C%E6%9C%9B%E5%A6%82%E4%BD%95%E5%A4%8D%E6%A0%B8%E7%BB%93%E6%9E%9C%EF%BC%9F%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%E5%92%8C%E6%9C%9F%E6%9C%9B%E6%97%A5%E6%9C%9F%EF%BC%9A%0A%E8%AF%B7%E6%9A%82%E5%8B%BF%E5%8F%91%E9%80%81%E7%9C%9F%E5%AE%9E%E5%AE%A2%E6%88%B7%E8%B5%84%E6%96%99%E3%80%82">订单核对</a><a class="link-btn" href="mailto:a3152557994@gmail.com?subject=CutWord%20%E8%AF%95%E5%81%9A&amp;body=%E7%9B%AE%E5%89%8D%E6%9C%80%E8%B4%B9%E6%97%B6%E9%97%B4%E7%9A%84%E6%AD%A5%E9%AA%A4%EF%BC%9A%0A%E6%AF%8F%E5%91%A8%E6%95%B0%E9%87%8F%E3%80%81%E6%97%B6%E9%95%BF%E5%92%8C%E8%AF%AD%E8%A8%80%EF%BC%9A%0A%E4%BD%BF%E7%94%A8%E7%9A%84%E5%89%AA%E8%BE%91%E8%BD%AF%E4%BB%B6%E5%8F%8A%E4%BA%A4%E4%BB%98%E6%A0%BC%E5%BC%8F%EF%BC%9A%0A%E9%AA%8C%E6%94%B6%E6%97%B6%E5%BF%85%E9%A1%BB%E4%BF%9D%E7%95%99%E7%9A%84%E5%86%85%E5%AE%B9%EF%BC%9A%0A%E5%8F%AF%E9%80%89%E9%A2%84%E7%AE%97%E8%8C%83%E5%9B%B4%EF%BC%9A">口播粗剪</a></div></div>
-      </div>
-    </section>
   </main>
-  <footer><div class="container footer-inner"><a href="https://github.com/wang-builds">Wang Builds · GitHub</a><a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a></div></footer>
+  <footer><div class="container footer-inner"><a href="https://github.com/wang-builds">Wang Builds · 项目仓库</a><a href="https://github.com/a3152557994-ship-it">贺洋的 GitHub</a><a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a></div></footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大预览图">
     <img id="lightbox-img" src="assets/shipping.png" alt="项目高清大图" />
   </div>
