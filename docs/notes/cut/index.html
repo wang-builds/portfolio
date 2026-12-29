@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>“别把这段掐掉”，30 元怎么没了？ · 贺洋的挑错本</title>
+<meta name="description" content="我给自己的剪辑工具出了一道题。录音里有两个价格，中间叮嘱了一句别剪。猜猜它最后留了几句？">
+<meta name="author" content="贺洋 / Yang He">
+<meta name="theme-color" content="#fffaf0">
+<link rel="canonical" href="https://wang-builds.github.io/portfolio/notes/cut/">
+<link rel="alternate" type="application/atom+xml" href="https://wang-builds.github.io/portfolio/notes/feed.xml" title="贺洋的挑错本">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="贺洋的挑错本">
+<meta property="og:title" content="“别把这段掐掉”，30 元怎么没了？ · 贺洋的挑错本">
+<meta property="og:description" content="我给自己的剪辑工具出了一道题。录音里有两个价格，中间叮嘱了一句别剪。猜猜它最后留了几句？">
+<meta property="og:url" content="https://wang-builds.github.io/portfolio/notes/cut/">
+<meta property="og:image" content="https://wang-builds.github.io/portfolio/notes/cut.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="“别把这段掐掉”，30 元怎么没了？ · 贺洋的挑错本，画面是一只用红笔检查胶片的水獭">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../paper.css">
+<script src="../send.js" defer></script>
+</head>
+<body>
+<header><nav aria-label="栏目"><a class="logo" href="../">贺洋的挑错本</a><span><a href="../../">作品</a><a href="#meet">找贺洋</a></span></nav></header>
+<main>
+<article>
+<div class="intro"><div><div class="tag">第 01 题　剪辑实测</div>
+<h1>“别把这段掐掉”<br>30 元怎么没了？</h1></div><img class="otter" src="../otter.webp" width="1254" height="1254" alt="拿红笔检查胶片的一只水獭"></div>
+<div class="meta"><a href="https://github.com/a3152557994-ship-it">贺洋</a>　<time datetime="2026-12-29">2026.12.29</time>　合成录音 · Mac 实测</div>
+<p class="lead">我给自己的剪辑工具出了一道题。录音里有两个价格，中间叮嘱了一句别剪。猜猜它最后留了几句？</p>
+<section class="evidence" aria-label="原始记录">
+<h2>原录音的三句话</h2><dl><div><dt>第 1 句</dt><dd>售价三十元。</dd></div><div><dt>第 2 句</dt><dd><mark>别把</mark>这段掐掉。</dd></div><div><dt>第 3 句</dt><dd>售价四十元。</dd></div></dl></section>
+<details class="answer"><summary>看成片字幕和原因</summary>
+<div class="solved"><h2>只剩最后一句。</h2><p>更奇怪的是，软件明明听到了“别”。我把识别记录翻到第 2.46 秒，那个字就在那儿。</p>
+<div class="pair"><div><em>原来 · 1.18 秒</em><s>售价 ¥30</s><s>别把这段掐掉</s><b>售价 ¥40</b></div><div><em>改后 · 4.38 秒</em><b>售价 ¥30</b><b>别把这段掐掉</b><b>售价 ¥40</b></div></div>
+<p class="small">同一条 6.58 秒的合成录音。上面是两次实际导出的字幕对照，省略了标点。时长含自动压缩停顿的结果。</p></div><div class="analysis"><h2>为什么连第一句也丢了？</h2>
+<p>旧程序只要在短句里找到“这段掐掉”，就认定我要重录。接着它把前后两句拿来比。两句都在报售价，听上去像是说错了再报一次，于是第一句跟着没了。</p>
+<p>现在让它先看完整的一句。单独说“这段剪掉”，和说“别把这段剪掉”，会得到不同的结果。如果“不对重来”连在前一句末尾，还会检查后面是不是又从头说了一次。</p>
+<p>这样做会多留一些废话。我愿意在粗剪时多删一句，也不想在交片后才发现价格少了一个。</p>
+<aside><b>但这一关还没过</b><p>我把“掐掉”换成“剪掉”又试了一次，这台 Mac 把它听成“减掉”。所以剪报价、日期和承诺时，我会连前后各一句一起听。</p></aside>
+<p>这次修复在 Mac 版源码里。已发布的安装包没换，网页手动剪字幕也不用这套判断。</p>
+<p><a href="https://github.com/wang-builds/cutword/blob/bfdf3a1cd672d7e60585a3a7ed0c410ff6fb8f16/docs/sample/negation.md">完整字幕和复测方法 ↗</a>　<a href="https://github.com/wang-builds/cutword/commit/bfdf3a1cd672d7e60585a3a7ed0c410ff6fb8f16">看代码改动 ↗</a></p>
+</div></details>
+<div class="share" data-title="“别把这段掐掉”，30 元怎么没了？" data-url="https://wang-builds.github.io/portfolio/notes/cut/">
+<button type="button" class="share-native" hidden>分享这道题</button>
+<button type="button" class="copy" hidden>复制题目和链接</button>
+<span role="status" aria-live="polite"></span>
+<noscript><a href="https://wang-builds.github.io/portfolio/notes/cut/">本题固定链接</a></noscript>
+<label hidden>请长按复制<textarea rows="3" readonly></textarea></label>
+</div>
+<div class="followup"><h2>你会怎么喊停？</h2><p>“请大家再来一遍”，在录课时可能是要留的。你也可以编一句，旁边标个“留”或“剪”。</p>
+<p><a class="action" href="https://github.com/wang-builds/cutword/discussions/1">去剪字讨论区出题 ↗</a></p>
+<p class="small">公开留言需要 GitHub 账号。也可以直接<a href="mailto:a3152557994@gmail.com?subject=%E5%89%AA%E5%AD%97%EF%BD%9C%E7%BB%99%E8%B4%BA%E6%B4%8B%E5%87%BA%E4%B8%80%E9%81%93%E9%A2%98&amp;body=%E5%8F%B0%E8%AF%8D%EF%BC%88%E8%99%9A%E6%9E%84%EF%BC%89%E2%80%A6%E2%80%A6%E3%80%80%E6%88%91%E4%BC%9A%E9%80%89%E7%95%99%EF%BC%8F%E5%89%AA%EF%BC%8C%E5%9B%A0%E4%B8%BA%E2%80%A6%E2%80%A6">私下发给我</a>。</p></div>
+</article>
+<a class="next" href="../stock/"><small>再看一道　门店实施</small><b>两边都是 27 盒，能签字了吗？ →</b></a>
+<section id="meet">
+<h2>交个朋友</h2>
+<p>我是<a href="https://github.com/a3152557994-ship-it">贺洋</a>。做过 IT 运维、软件部署和用户培训，也在维护剪字和点练。</p>
+<p>想认识在录课、带新人或做工具的朋友。哪一步你已经教了好几次，别人还是会点错？说个虚构例子就行。我们可以试着把它做成一道能当场验证的题。</p>
+<div class="contacts"><a href="mailto:a3152557994@gmail.com?subject=%E6%8C%91%E9%94%99%E6%9C%AC%EF%BD%9C%E4%B8%80%E8%B5%B7%E8%AF%95%E4%B8%80%E9%81%93%E9%A2%98&amp;body=%E8%B4%BA%E6%B4%8B%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%B8%80%E8%B5%B7%E8%AF%95%E7%9A%84%E5%9C%BA%E6%99%AF%E6%98%AF%E2%80%A6%E2%80%A6%0A%E6%9C%80%E5%AE%B9%E6%98%93%E5%81%9A%E9%94%99%E7%9A%84%E4%B8%80%E6%AD%A5%E6%98%AF%E2%80%A6%E2%80%A6%0A%E6%88%91%E8%83%BD%E5%8F%82%E4%B8%8E%E7%9A%84%E6%98%AF%E2%80%A6%E2%80%A6">聊一个点子 ↗</a><a href="../../#services">项目合作</a><a href="../../#hire">招聘与实操</a></div>
+<p class="small"><a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a>　请勿发送客户信息或未公开素材。</p>
+</section>
+</main>
+<footer><div><a href="https://github.com/a3152557994-ship-it">贺洋 · Yang He</a><a href="https://wang-builds.github.io/portfolio/notes/feed.xml">订阅（Atom）</a><a href="../">全部笔记 ↑</a></div>
+<p>案例开发、文字整理和插画有 AI 协助。这里不收集答题记录。</p></footer>
+</body></html>

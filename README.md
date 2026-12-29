@@ -1,6 +1,14 @@
 # 贺洋 · 软件实施、客户培训与工具开发
 
-[打开作品集](https://wang-builds.github.io/portfolio/)
+[作品集](https://wang-builds.github.io/portfolio/) · [聊共创](https://wang-builds.github.io/portfolio/#together) · [岗位与合作](https://wang-builds.github.io/portfolio/#hire)
+
+## [贺洋的挑错本](https://wang-builds.github.io/portfolio/notes/)
+
+- [“别把这段掐掉”，30 元怎么没了？](https://wang-builds.github.io/portfolio/notes/cut/)　剪字 Mac 版同一条合成录音改动前后的字幕和复测代码。
+- [两边都是 27 盒，能签字了吗？](https://wang-builds.github.io/portfolio/notes/stock/)　模拟门店的验收题。
+- [钱已经退了，货都拦住了吗？](https://wang-builds.github.io/portfolio/notes/refund/)　模拟拆包工单的电话答复。
+
+[订阅笔记](https://wang-builds.github.io/portfolio/notes/feed.xml) · [内容与静态页面生成](notes/build.py)
 
 ## [岗位实操与复测说明](cases/README.md)
 

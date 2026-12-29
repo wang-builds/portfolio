@@ -3,8 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>贺洋的作品集 | 软件实施、客户培训与技术支持</title>
-  <meta name="description" content="我是贺洋。这里有我修过的安装说明、给店员的操作练习、订单对账和剪辑工具。欢迎聊岗位或合作。" />
+  <title>贺洋 Yang He · 挑错本、开源工具与软件实施</title>
+  <meta name="description" content="贺洋，剪字和点练的作者。来挑一道题，试试给新人做的收银和售后练习，或找我聊岗位、项目和一起做产品。" />
+  <link rel="canonical" href="https://wang-builds.github.io/portfolio/" />
+  <link rel="alternate" type="application/atom+xml" title="贺洋的挑错本" href="notes/feed.xml" />
+  <meta property="og:title" content="贺洋 · 挑错本和开源工具" />
+  <meta property="og:description" content="我做过软件部署和用户培训。这里有我做的工具、找出的错，还有三道可以自己试的题。" />
+  <meta property="og:url" content="https://wang-builds.github.io/portfolio/" />
+  <meta property="og:image" content="https://wang-builds.github.io/portfolio/notes/notes.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -90,6 +98,7 @@
     .hero h1 {font-size:clamp(29px,3.6vw,43px);letter-spacing:-.04em;line-height:1.35;color:#122f32}
     .hero p {color:#2b424a;max-width:42em;font-size:17px;line-height:1.85;margin-top:12px}
     .hero a, .byline a,.story a,.intro-links a,.work-list strong,.service-links a {color:#056252;text-underline-offset:4px;text-decoration:underline}
+    .hero p{text-wrap:pretty}.hero p a{white-space:nowrap}
     .hero a:hover,.story a:hover,.service-links a:hover{color:#124778}
     .hero .byline{font-size:15px;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:center;margin-top:17px}
     .byline button{font:inherit;color:#496065;cursor:pointer;background:transparent;border:0;text-decoration:underline;text-underline-offset:4px;min-height:42px}
@@ -514,6 +523,30 @@
     .work-list p{font-size:14px;color:var(--ink-muted);margin-bottom:6px}
     .work-list strong{margin-top:auto}
     @media(max-width:815px){.work-list{grid-template-columns:1fr;gap:10px}.practice{padding-top:20px}.work-list a{padding:15px}}
+    html{scroll-padding-top:74px}
+    .featured{display:flex;gap:24px;align-items:center;background:#fffbef;color:#183932;border-block:1px solid #d0c5ac;padding:18px 26px;margin-top:24px}
+    .featured img{width:112px;height:auto;border-radius:43%;mix-blend-mode:multiply}
+    .featured small{font-weight:700;color:#9f3619;letter-spacing:.035em}
+    .featured h2{font-size:clamp(20px,2.2vw,26px);font-family:"Songti SC","Noto Serif CJK SC",serif;line-height:1.4;margin:.18em 0;text-wrap:balance}
+    .featured p{font-size:15px;color:#34514d}
+    .featured b{color:#07594e;text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
+    .featured:hover{text-decoration:none}.featured:hover h2{text-decoration:underline}
+    #together{border-left:3px solid #056252;margin-top:26px;padding:0 0 0 18px}
+    #together h3{font-size:20px;color:#173934}
+    #together p{margin-top:8px;line-height:1.8;color:#324d55;max-width:47em}
+    #together a{min-height:42px;display:inline-flex;align-items:center}
+    @media(max-width:670px){
+      .featured{padding:14px;gap:12px;align-items:flex-start}
+      .featured img{width:22%;margin-top:.28rem}.featured small{font-size:12px}
+      .featured h2{font-size:1.17rem}.featured p{font-size:14px}
+      .topbar .nav-links{gap:12px}.brand{font-size:15px}
+    }
+    @media(max-width:410px){
+      .topbar .nav-links{gap:10px;font-size:13px}.brand{font-size:14px}
+      .hero .intro-links{gap:4px 15px}
+    }
+    @media(max-width:365px){.brand span{font-size:0}.brand span::before{content:"贺洋";font-size:16px}}
+    @media(prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
@@ -523,10 +556,11 @@
         <span>贺洋 · Yang He</span>
       </div>
       <nav class="nav-links" aria-label="页面导航">
+        <a href="notes/">挑错本</a>
         <a href="#work">实操</a>
         <a href="#projects">工具</a>
         <a href="#apps" class="optional">应用</a>
-        <a href="#background">合作</a>
+        <a href="#background">找我</a>
       </nav>
     </div>
   </header>
@@ -535,9 +569,9 @@
     <div class="container hero-grid">
       <div>
         <h1>你好，我是贺洋。</h1>
-        <p>我做过 IT 运维和软件部署，正在找软件实施、客户培训或技术支持的工作。</p>
-        <p>我也做了两个小工具。一个用来核对仓库发货表，另一个让你对着文字剪掉口播里说错的那一句。</p>
-        <div class="intro-links"><a href="work/#launch">看我怎么带店员试用</a><a href="#background">聊聊项目合作</a></div>
+        <p>我做过软件部署和用户培训。我做的<a href="https://github.com/wang-builds/cutword">剪字</a>能按字幕剪口播，<a href="https://github.com/wang-builds/clickdrill">点练</a>让新人对着截图练操作。</p>
+        <p>我喜欢拿一句话、一笔订单，试出软件在哪一步会出错。想认识也爱动手做工具的朋友。</p>
+        <div class="intro-links"><a href="notes/">翻翻我的挑错本</a><a href="#work">看岗位实操</a><a href="#together">一起做点东西</a></div>
         <div class="byline"><a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a><button type="button" data-copy="a3152557994@gmail.com">复制邮箱</button></div>
       </div>
       <div class="avatar-card">
@@ -547,6 +581,12 @@
   </section>
 
   <main class="container">
+    <a class="featured" href="notes/cut/">
+      <img width="1254" height="1254" src="notes/otter.webp" alt="">
+      <div><small>贺洋的挑错本　/　第 01 题</small>
+      <h2>“别把这段掐掉”，30 元怎么没了？</h2>
+      <p>把同一段录音剪两次。看一眼字幕，你能找出哪里出了错吗？ <b>去猜一下 →</b></p></div>
+    </a>
     <section id="proof" class="story">
       <h2>有一次，我在安装说明里绕了个圈</h2>
       <p>我想看 DataEase 怎么安装，点开安装指南，却到了文档首页。简体和繁体版一共三个链接，都得让人再找一遍。</p>
@@ -568,7 +608,8 @@
       <div class="two-col">
         <div class="panel" id="hire">
           <h3>如果你在招人</h3>
-          <p class="exp-desc">我做了个收银培训练习。给拿铁换成燕麦奶，再把提示关掉，看看能不能自己做一遍。点错了可以单独重练。示例用的是虚构订单。</p>
+          <p class="exp-desc">我在找软件实施、客户培训和技术支持的工作。做过 IT 运维、软件部署和用户答疑。工作城市可以聊。</p>
+          <p class="exp-desc">想看看我怎么带新人？试着给一杯拿铁换燕麦奶，再关掉提示自己做一遍。点错的地方可以单独重练。订单是虚构的。</p>
           <p class="exp-desc">可以发个岗位链接，或告诉我团队最近经常遇到什么问题。</p>
           <div class="service-links"><a href="mailto:a3152557994@gmail.com?subject=软件实施与客户培训岗位">聊聊岗位</a><a href="https://wang-builds.github.io/clickdrill/#zh">试练收银操作</a><a href="https://wang-builds.github.io/clickdrill/#zh-review">看模拟复盘</a><a href="https://github.com/a3152557994-ship-it/a3152557994-ship-it/blob/main/crossflow/training.pdf">一页培训示例</a></div>
         </div>
@@ -580,6 +621,12 @@
           <p class="exp-desc">先谈好费用、交期和修改范围，再开始。</p>
           <div class="service-links"><a href="https://wang-builds.github.io/clickdrill/support-zh.html#workWith">聊培训试做</a><a href="mailto:a3152557994@gmail.com?subject=CrossFlow%20对账合作">聊订单核对</a><a href="mailto:a3152557994@gmail.com?subject=CutWord%20口播试剪">聊口播试剪</a></div>
         </div>
+      </div>
+      <div id="together">
+        <h3>你熟悉一个行业，想一起做个工具？</h3>
+        <p>我想认识录课、做门店系统或带新人培训的朋友。你知道大家反复卡在哪一步，我可以做出一个能试的版本。先一起找人验证用不用得上，再谈要不要往下做。</p>
+        <p>开工前说清各自投入、成果归属和费用。第一封邮件用虚构例子就行。</p>
+        <div class="service-links"><a href="mailto:a3152557994@gmail.com?subject=%E4%B8%80%E8%B5%B7%E5%81%9A%E5%B7%A5%E5%85%B7%EF%BD%9C%E6%83%B3%E8%B7%9F%E8%B4%BA%E6%B4%8B%E8%81%8A%E4%B8%80%E4%B8%AA%E5%9C%BA%E6%99%AF&amp;body=%E8%B4%BA%E6%B4%8B%E4%BD%A0%E5%A5%BD%EF%BC%8C%0A%E6%88%91%E5%9C%A8%E5%81%9A%E2%80%A6%E2%80%A6%0A%E7%BB%8F%E5%B8%B8%E6%9C%89%E4%BA%BA%E5%9C%A8%E8%BF%99%E4%B8%80%E6%AD%A5%E9%81%87%E5%88%B0%E9%97%AE%E9%A2%98%E2%80%A6%E2%80%A6%0A%E6%88%91%E8%83%BD%E5%8F%82%E4%B8%8E%E2%80%A6%E2%80%A6%0A%E6%83%B3%E4%B8%80%E8%B5%B7%E9%AA%8C%E8%AF%81%E2%80%A6%E2%80%A6">跟我聊个点子</a><a href="https://github.com/wang-builds/cutword/discussions/1">来出一道剪辑题</a><a href="https://github.com/a3152557994-ship-it">在 GitHub 找我</a></div>
       </div>
     </section>
     <section id="projects" class="section">
