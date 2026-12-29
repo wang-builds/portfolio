@@ -6,6 +6,7 @@
 
 - [门店上线验收与客户培训](https://wang-builds.github.io/portfolio/work/#launch) · 更正装箱数量、试卖退货、让操作员独立复做。
 - [售后工单排查](https://wang-builds.github.io/portfolio/work/#support) · 五种物流场景，区分仓库与承运商的记录。
+- [售后新人培训](https://wang-builds.github.io/clickdrill/support-zh.html) · 先接四通模拟来电，再去[查第一笔的回执](https://wang-builds.github.io/portfolio/work/#support/T-83)。[讲师可以拿走练习和复测题](https://wang-builds.github.io/clickdrill/support-zh.html#coach)。
 - [现场营运交班](https://wang-builds.github.io/portfolio/work/#shift) · 商场、餐厅和租后服务的分派、回访与交接。
 
 以上为个人模拟作品，可在手机上操作并下载记录。

@@ -79,6 +79,7 @@ function showSupport(){
     <h3>对客户怎么说</h3>
     <p class="quote">${reply}</p>
     <p class="muted">模拟话术。10:30 是约定的进展反馈时间，无法保证届时完成拦截。</p>
+    <p class="muted"><a id="tryCall" href="https://wang-builds.github.io/clickdrill/support-zh.html" target="_blank" rel="noreferrer noopener">换你接电话，试试四张工单 ↗</a></p>
     <details><summary>什么情况下能结单？</summary><p>把每个包裹的实际去向与商家端状态核对一致，记录处理凭据，回访后再结单。涉及多个包裹时，不能因第一个停发就关闭整单。</p></details>
   </section></div>`;
   for(const b of desk.querySelectorAll('[data-sample]'))b.onclick=()=>{

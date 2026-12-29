@@ -36,7 +36,10 @@ function selectBar(label,options,selected,key){
   return `<div class="switch" role="group" aria-label="${label}">${options.map((opt,i)=>`<button data-${key}="${i}" aria-pressed="${selected===i}">${opt}</button>`).join('')}</div>`;
 }
 function changeRoute(){
-  const name=location.hash.slice(1);
+  const raw=location.hash.slice(1);
+  const target=tickets.findIndex(t=>raw==='support/'+t.id);
+  const name=target>=0?'support':raw;
+  if(target>=0)support.index=target;
   route=Object.hasOwn(routes,name)?name:'launch';
   document.querySelectorAll('nav a').forEach(a=>{
     if(a.hash==='#'+route)a.setAttribute('aria-current','page');
@@ -48,7 +51,8 @@ function changeRoute(){
 byId('save').onclick=()=>{
   const content=byId('report').textContent;
   const title=byId('reportName').textContent;
-  const text='贺洋 · '+title+'\n'+content+'\nhttps://wang-builds.github.io/portfolio/work/#'+route+'\n';
+  const address=route==='support'?'support/'+tickets[support.index].id:route;
+  const text='贺洋 · '+title+'\n'+content+'\nhttps://wang-builds.github.io/portfolio/work/#'+address+'\n';
   const notice=byId('notice');
   try{
     const url=URL.createObjectURL(new Blob(['\uFEFF',text],{type:'text/plain;charset=utf-8'}));

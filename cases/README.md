@@ -15,6 +15,8 @@
 
 ## [02　退款后的物流排障](https://wang-builds.github.io/portfolio/work/#support)
 
+先[接四通模拟来电](https://wang-builds.github.io/clickdrill/support-zh.html)，再[查第一通来电的 T-83 拆包单](https://wang-builds.github.io/portfolio/work/#support/T-83)。先查物流，再查仓库，看看两件货能不能共用一句答复。下载记录里的链接只定位到工单，打开它会从查证前开始。
+
 同一句“怎么还在发货”，可能有五种处理方式。先选“两件拆包”，查物流扫描，再查仓库回执。先后顺序可以交换。给商家明确的回访时间，给内部同事留下复现要求和证据缺口。
 
 | 模拟工单 | 查到的证据 | 下一步 |
