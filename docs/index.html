@@ -5,14 +5,44 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>贺洋 Yang He · 挑错本、开源工具与软件实施</title>
   <meta name="description" content="贺洋，剪字和点练的作者。来挑一道题，试试给新人做的收银和售后练习，或找我聊岗位、项目和一起做产品。" />
+  <meta name="author" content="贺洋 / Yang He">
+  <meta property="og:type" content="profile">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:title" content="贺洋 Yang He · 挑错本、开源工具与软件实施">
+  <meta property="og:description" content="贺洋，剪字和点练的作者。来挑一道题，试试给新人做的收银和售后练习，或找我聊岗位、项目和一起做产品。">
+  <meta property="og:url" content="https://wang-builds.github.io/portfolio/">
+  <meta property="og:image" content="https://wang-builds.github.io/portfolio/card/hello.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="贺洋 Yang He，剪字、点练和我的挑错本">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="贺洋 Yang He · 挑错本、开源工具与软件实施">
+  <meta name="twitter:description" content="贺洋，剪字和点练的作者。来挑一道题，试试给新人做的收银和售后练习，或找我聊岗位、项目和一起做产品。">
+  <meta name="twitter:image" content="https://wang-builds.github.io/portfolio/card/hello.jpg">
+  <meta name="twitter:image:alt" content="贺洋 Yang He，剪字、点练和我的挑错本">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "name": "贺洋 Yang He · 挑错本、开源工具与软件实施",
+    "url": "https://wang-builds.github.io/portfolio/",
+    "description": "贺洋，剪字和点练的作者。来挑一道题，试试给新人做的收银和售后练习，或找我聊岗位、项目和一起做产品。",
+    "inLanguage": "zh-CN",
+    "image": "https://wang-builds.github.io/portfolio/card/hello.jpg",
+    "mainEntity": {
+      "@type": "Person",
+      "@id": "https://wang-builds.github.io/portfolio/#yang-he",
+      "name": "贺洋",
+      "alternateName": "Yang He",
+      "url": "https://wang-builds.github.io/portfolio/",
+      "sameAs": [
+        "https://github.com/a3152557994-ship-it"
+      ]
+    }
+  }
+  </script>
   <link rel="canonical" href="https://wang-builds.github.io/portfolio/" />
   <link rel="alternate" type="application/atom+xml" title="贺洋的挑错本" href="notes/feed.xml" />
-  <meta property="og:title" content="贺洋 · 挑错本和开源工具" />
-  <meta property="og:description" content="我做过软件部署和用户培训。这里有我做的工具、找出的错，还有三道可以自己试的题。" />
-  <meta property="og:url" content="https://wang-builds.github.io/portfolio/" />
-  <meta property="og:image" content="https://wang-builds.github.io/portfolio/notes/notes.jpg" />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
   <style>
     :root {
       --bg: #f6f8fb;
@@ -565,7 +595,7 @@
     </div>
   </header>
 
-  <section class="hero">
+  <section class="hero" id="yang-he">
     <div class="container hero-grid">
       <div>
         <h1>你好，我是贺洋。</h1>
@@ -575,7 +605,7 @@
         <div class="byline"><a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a><button type="button" data-copy="a3152557994@gmail.com">复制邮箱</button><a href="card/">存名片</a></div>
       </div>
       <div class="avatar-card">
-        <img src="assets/avatar.webp" alt="贺洋职场形象照" />
+        <img width="480" height="480" src="assets/avatar.webp" alt="贺洋职场形象照" />
       </div>
     </div>
   </section>
@@ -643,35 +673,35 @@
       <div class="project-list">
         <article class="project-card" data-tracks="all crossborder ops">
           <div class="project-media light-bg" role="button" tabindex="0" aria-label="放大项目截图" data-zoom="assets/shipping.png">
-            <img src="assets/shipping.png" alt="应发和实发合计都是 8 件，按订单显示两处数量差异" />
+            <img loading="lazy" width="1280" height="972" src="assets/shipping.png" alt="应发和实发合计都是 8 件，按订单显示两处数量差异" />
             <span class="zoom-hint">点击放大</span>
           </div>
           <div class="project-body"><div><h3 class="project-title">CrossFlow · 订单核对与培训</h3><div class="pills"><span class="pill">Python</span><span class="pill">SQLite</span><span class="pill">CSV</span></div><ul class="bullets"><li>粘贴订单与仓库明细，按店铺、订单号和商品编码核对数量。</li><li>也可打开订单演示，对照尾号 009 的重复记录与尾号 008 的退款发货冲突。</li></ul></div><div class="card-actions"><a class="link-btn solid" href="https://wang-builds.github.io/crossflow-agent/check.html">打开两张表核对发货</a><a class="link-btn" href="https://wang-builds.github.io/crossflow-agent/">订单演示</a><a class="link-btn" href="https://github.com/wang-builds/crossflow-agent/tree/main/tests">查看测试</a><a class="link-btn" href="mailto:a3152557994@gmail.com?subject=CrossFlow%20%E5%AF%B9%E8%B4%A6%E8%AF%95%E5%81%9A">联系我</a></div></div></article>
 
         <article class="project-card" data-tracks="all ai ops">
           <div class="project-media" role="button" tabindex="0" aria-label="放大项目截图" data-zoom="assets/grouped.png">
-            <img src="assets/grouped.png" alt="报价表分组总计差额的定位与复核" />
+            <img loading="lazy" width="1280" height="850" src="assets/grouped.png" alt="报价表分组总计差额的定位与复核" />
             <span class="zoom-hint">点击放大</span>
           </div>
           <div class="project-body"><div><h3 class="project-title">DocAudit · Word 文档检查</h3><div class="pills"><span class="pill">Python</span><span class="pill">OOXML</span><span class="pill">文档校对</span></div><ul class="bullets"><li>两组小计 100 和 20，末行写成 999。可查看差额、修正总计并重新核查。</li><li>提醒经办人回到原文复核。仓库里有合成文档的测试方法，未用客户文件评估准确率。</li></ul></div><div class="card-actions"><a class="link-btn solid" href="https://wang-builds.github.io/docaudit-agent/#totals">试算分组总计</a><a class="link-btn" href="https://github.com/wang-builds/docaudit-agent/blob/main/benchmarks/run_benchmark.py">查看评测实现</a></div></div></article>
 
         <article class="project-card" data-tracks="all ai">
           <div class="project-media" role="button" tabindex="0" aria-label="放大项目截图" data-zoom="assets/cutword.webp">
-            <img src="assets/cutword.webp" alt="CutWord 剪字原生离线音视频自动批剪界面截图" />
+            <img loading="lazy" width="1280" height="839" src="assets/cutword.webp" alt="CutWord 剪字原生离线音视频自动批剪界面截图" />
             <span class="zoom-hint">点击放大</span>
           </div>
           <div class="project-body"><div><h3 class="project-title">CutWord 剪字 · 口播与双语字幕</h3><div class="pills"><span class="pill">Swift</span><span class="pill">Web</span><span class="pill">SRT</span></div><ul class="bullets"><li>网页版用一段渡船解说演示双语剪辑。删掉口误后，留下同一句译文里的开船时间。</li><li>Mac 版的<a href="https://github.com/wang-builds/cutword/blob/main/docs/sample/speech.md">四处误剪复测</a>和修正见 <a href="https://github.com/wang-builds/cutword/releases/tag/v1.1.1-rc.1">1.1.1 预览版</a>，正式版 1.1.0 暂未包含。</li><li>付费试做先约定一条授权样片。核对必留语句、字幕时间和剪辑软件导入情况。</li></ul></div><div class="card-actions"><a class="link-btn solid" href="https://wang-builds.github.io/cutword/#zh">在线试剪</a><a class="link-btn" href="https://github.com/wang-builds/cutword/blob/main/docs/sample/pilot.md">验收说明</a><a class="link-btn" href="mailto:a3152557994@gmail.com?subject=CutWord%20%E8%AF%95%E5%81%9A">联系我</a></div></div></article>
 
         <article class="project-card" data-tracks="all crossborder">
           <div class="project-media" role="button" tabindex="0" aria-label="放大项目截图" data-zoom="assets/purescan.webp">
-            <img src="assets/purescan.webp" alt="PureScan 产品截图" />
+            <img loading="lazy" width="1280" height="760" src="assets/purescan.webp" alt="PureScan 产品截图" />
             <span class="zoom-hint">点击放大</span>
           </div>
           <div class="project-body"><div><h3 class="project-title">移动应用与商品问答</h3><div class="pills"><span class="pill">iOS</span><span class="pill">商品信息</span><span class="pill">Shopify</span></div><ul class="bullets"><li>配料照妖镜将包装上的配料表整理成便于查看的信息。下方有更多移动应用示例。</li><li>Shopify 问答工具用于整理商品评论里反复出现的问题。发布前逐条核对产品实际规格。</li></ul></div><div class="card-actions"><a class="link-btn solid" href="https://wang-builds.github.io/shopify-faq-geo/">试用问答工具</a><a class="link-btn" href="#apps">浏览移动应用</a></div></div></article>
       </div>
     </section>
 
-    <section id="apps" class="section"><div class="section-head"><h2 class="section-title">移动应用</h2><span class="section-desc">各地区商店的可下载情况不同，以下链接打开项目页面。</span></div><div class="apps-grid"><div class="app-card"><div class="app-top"><img src="assets/icon-purescan.webp" alt=""><div class="app-name">PureScan · 配料照妖镜</div></div><p class="app-desc">查看包装配料表和成分信息。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/purescan/">项目页面 →</a></div><div class="app-card"><div class="app-top"><img src="assets/icon-cleanshield.webp" alt=""><div class="app-name">CleanShield · 净盾</div></div><p class="app-desc">清理照片位置等隐私信息。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/clean-shield/">项目页面 →</a></div><div class="app-card"><div class="app-top"><img src="assets/icon-waitcam.webp" alt=""><div class="app-name">WaitCam · 等片相机</div></div><p class="app-desc">拍摄后等待 12 小时再看成片。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/waitcam/">项目页面 →</a></div><div class="app-card"><div class="app-top"><img src="assets/icon-cupsnap.webp" alt=""><div class="app-name">CupSnap · 贴一杯</div></div><p class="app-desc">记录饮品和咖啡的贴纸日历。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/cupsnap/">项目页面 →</a></div></div></section>
+    <section id="apps" class="section"><div class="section-head"><h2 class="section-title">移动应用</h2><span class="section-desc">各地区商店的可下载情况不同，以下链接打开项目页面。</span></div><div class="apps-grid"><div class="app-card"><div class="app-top"><img loading="lazy" width="160" height="160" src="assets/icon-purescan.webp" alt=""><div class="app-name">PureScan · 配料照妖镜</div></div><p class="app-desc">查看包装配料表和成分信息。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/purescan/">项目页面 →</a></div><div class="app-card"><div class="app-top"><img loading="lazy" width="160" height="160" src="assets/icon-cleanshield.webp" alt=""><div class="app-name">CleanShield · 净盾</div></div><p class="app-desc">清理照片位置等隐私信息。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/clean-shield/">项目页面 →</a></div><div class="app-card"><div class="app-top"><img loading="lazy" width="160" height="160" src="assets/icon-waitcam.webp" alt=""><div class="app-name">WaitCam · 等片相机</div></div><p class="app-desc">拍摄后等待 12 小时再看成片。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/waitcam/">项目页面 →</a></div><div class="app-card"><div class="app-top"><img loading="lazy" width="160" height="160" src="assets/icon-cupsnap.webp" alt=""><div class="app-name">CupSnap · 贴一杯</div></div><p class="app-desc">记录饮品和咖啡的贴纸日历。</p><a class="app-link" href="https://a3152557994-ship-it.github.io/cupsnap/">项目页面 →</a></div></div></section>
   </main>
   <footer><div class="container footer-inner"><a href="https://github.com/wang-builds">Wang Builds · 项目仓库</a><a href="https://github.com/a3152557994-ship-it">贺洋的 GitHub</a><a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a></div></footer>
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="放大预览图">

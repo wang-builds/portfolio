@@ -3,6 +3,7 @@ from pathlib import Path
 from html import escape as esc
 from urllib.parse import quote
 from xml.etree import ElementTree as ET
+import json
 import sys
 
 OUT = Path(__file__).resolve().parents[1] / "docs" / "notes"
@@ -17,6 +18,8 @@ DRILL = "https://wang-builds.github.io/clickdrill/support-zh.html"
 NAME = "贺洋的挑错本"
 RELEASE = "2026-12-29T19:05:00+08:00"
 CHECK = "--check" in sys.argv
+AUTHOR = {"@type": "Person", "@id": SITE + "#yang-he", "name": "贺洋",
+          "alternateName": "Yang He", "url": SITE, "sameAs": [ME]}
 
 def save(name, data):
     target = OUT / name
@@ -34,7 +37,20 @@ def page(slug, title, description, main):
     back = "../" if slug else "./"
     idea = mailto("挑错本｜一起试一道题", "贺洋你好，我想一起试的场景是……\n最容易做错的一步是……\n我能参与的是……")
     page_url = URL + (slug + "/" if slug else "")
-    full_title = f"{title} · {NAME}" if slug else NAME + "｜剪辑、门店与客服里的小问题"
+    subject = {"cut":"剪字误剪实测", "stock":"门店库存验收", "refund":"分包发货与退款"}
+    full_title = f"{title}｜{subject[slug]} · {NAME}" if slug else NAME + "｜剪辑、门店和客服的实操题"
+    image = URL + (slug or "notes") + ".jpg"
+    data = {"@context":"https://schema.org", "@type":"BlogPosting" if slug else "Blog",
+            "name":title, "description":description, "inLanguage":"zh-CN", "url":page_url,
+            "author":AUTHOR, "image":image}
+    if slug:
+        data.update(headline=title, datePublished=RELEASE, mainEntityOfPage=page_url,
+                    isPartOf={"@type":"Blog", "url":URL, "name":NAME})
+    else:
+        data["blogPost"] = [{"@type":"BlogPosting", "url":URL+s["slug"]+"/",
+                             "headline":s["title"]} for s in stories]
+    schema = json.dumps(data, ensure_ascii=False, indent=2).replace("<", r"\u003c")
+    published = f'<meta property="article:published_time" content="{RELEASE}">' if slug else ''
     return f'''<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -52,11 +68,18 @@ def page(slug, title, description, main):
 <meta property="og:title" content="{esc(full_title)}">
 <meta property="og:description" content="{esc(description)}">
 <meta property="og:url" content="{page_url}">
-<meta property="og:image" content="{URL}{slug or 'notes'}.jpg">
+<meta property="og:image" content="{image}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{esc(full_title)}，画面是一只用红笔检查胶片的水獭">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(full_title)}">
+<meta name="twitter:description" content="{esc(description)}">
+<meta name="twitter:image" content="{image}">
+{published}
+<script type="application/ld+json">
+{schema}
+</script>
 <link rel="stylesheet" href="{rel}paper.css">
 <script src="{rel}send.js" defer></script>
 </head>
@@ -184,6 +207,11 @@ def render():
             ET.SubElement(entry,k).text = v
     ET.indent(feed)
     save("feed.xml", ET.tostring(feed,encoding='utf-8',xml_declaration=True).decode()+'\n')
+    sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
+    for page_url in [SITE, SITE+"card/", SITE+"work/", URL] + [URL+t["slug"]+"/" for t in stories]:
+        ET.SubElement(ET.SubElement(sitemap, "url"), "loc").text = page_url
+    ET.indent(sitemap)
+    save("../sitemap.xml", ET.tostring(sitemap,encoding="utf-8",xml_declaration=True).decode()+"\n")
 
 if __name__ == "__main__":
     render()
