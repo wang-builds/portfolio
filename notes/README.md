@@ -15,6 +15,14 @@ python3 notes/build.py --check
 
 文章在 `stories`。脚本写入 `docs/notes/` 下的文章、目录和订阅源，同时更新 `docs/sitemap.xml`。分享图和题卡是独立静态文件。改题目后，请对照文章、横版分享图和带二维码的竖版题卡，确认问题、署名和链接一致。
 
+## 日期框录屏
+
+[15 秒实录与字幕说明](https://wang-builds.github.io/portfolio/notes/focus/#watch) · [复测步骤和范围](date-focus.md)
+
+三段局部录屏都在日历收起时开始。前两次沿用公开版本的鼠标处理，第三次换成本地改动。点击位置取自实际指针事件。录屏用了中文提示、局部放大、文字标注和点击音，不包含客户画面。网页上的四个按钮只回放结果。最后一帧的二维码回到同一题，分享文件只会调用浏览器的分享面板。
+
+点击音来自 HyperFrames 随附的 Pixabay 素材 `click-soft.mp3`，只用于成片。页面用浏览器自带播放器，不能转发文件时可以直接打开或保存 MP4。
+
 ## 水獭插画
 
 [网页用图](../docs/notes/otter.webp) · [名片链接预览](../docs/card/hello.jpg) · [岗位实操链接预览](../docs/work/try.jpg)

@@ -51,6 +51,14 @@ def page(slug, title, description, main, date=RELEASE):
     else:
         data["blogPost"] = [{"@type":"BlogPosting", "url":URL+s["slug"]+"/",
                              "headline":s["title"]} for s in reversed(stories)]
+    if slug == "focus":
+        data["video"] = {
+            "@type": "VideoObject", "name": title,
+            "description": "我用 DataEase 的公开日期组件，录下两次不同的点击和一次本地调整后的复测。",
+            "thumbnailUrl": page_url + "first.jpg", "duration": "PT15S",
+            "contentUrl": page_url + "date.mp4",
+            "uploadDate": "2026-12-29", "author": AUTHOR,
+        }
     schema = json.dumps(data, ensure_ascii=False, indent=2).replace("<", r"\u003c")
     published = f'<meta property="article:published_time" content="{date}">' if slug else ''
     if slug == "focus":
@@ -219,12 +227,14 @@ def render():
                         + "<noscript>" + question + "</noscript>")
         reveal = f'''<details class="answer"><summary>{t['reveal']}</summary>
 <div class="solved"><h2>{t['answer']}</h2>{t['verdict']}</div><div class="analysis">{t['note']}</div></details>'''
+        media = Path(__file__).with_name("recording.html").read_text(encoding="utf-8") if slug == "focus" else ""
+        play = ' <a href="#watch">看 15 秒实录 ↓</a>' if media else ''
         body = f'''<article>
 <div class="intro"><div><div class="tag">第 {t['no']} 题　{t['kind']}</div>
 <h1>{"<br>".join(t["lines"])}</h1></div>{art.format(base="../")}</div>
 <div class="meta"><a href="{ME}">贺洋</a>　<time datetime="{date}">{date[:10].replace("-", ".")}</time>　{t['tag']}</div>
-<p class="lead">{t['intro']}</p>
-{question}{reveal}
+<p class="lead">{t['intro']}{play}</p>
+{question}{reveal}{media}
 {share(slug,t['title'])}
 <div class="followup">{t['follow']}</div>
 </article>

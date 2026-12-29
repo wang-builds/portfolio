@@ -52,6 +52,25 @@
     "@type": "Blog",
     "url": "https://wang-builds.github.io/portfolio/notes/",
     "name": "贺洋的挑错本"
+  },
+  "video": {
+    "@type": "VideoObject",
+    "name": "同一个日期框，怎么你能点开？",
+    "description": "我用 DataEase 的公开日期组件，录下两次不同的点击和一次本地调整后的复测。",
+    "thumbnailUrl": "https://wang-builds.github.io/portfolio/notes/focus/first.jpg",
+    "duration": "PT15S",
+    "contentUrl": "https://wang-builds.github.io/portfolio/notes/focus/date.mp4",
+    "uploadDate": "2026-12-29",
+    "author": {
+      "@type": "Person",
+      "@id": "https://wang-builds.github.io/portfolio/#yang-he",
+      "name": "贺洋",
+      "alternateName": "Yang He",
+      "url": "https://wang-builds.github.io/portfolio/",
+      "sameAs": [
+        "https://github.com/a3152557994-ship-it"
+      ]
+    }
   }
 }
 </script>
@@ -65,7 +84,7 @@
 <div class="intro"><div><div class="tag">第 04 题　软件排障</div>
 <h1>同一个日期框，<br>怎么你能点开？</h1></div><img class="otter" src="../otter.webp" width="1254" height="1254" alt="拿红笔检查胶片的一只水獭"></div>
 <div class="meta"><a href="https://github.com/a3152557994-ship-it">贺洋</a>　<time datetime="2026-12-29T20:03:00+08:00">2026.12.29</time>　公开报错 · 组件实测</div>
-<p class="lead">有人说日期框点不开。你过去一试，日历却弹了出来。要是只能再问一句，你会问什么？</p>
+<p class="lead">有人说日期框点不开。你过去一试，日历却弹了出来。要是只能再问一句，你会问什么？ <a href="#watch">看 15 秒实录 ↓</a></p>
 <section id="replay" class="evidence" aria-labelledby="try-title" hidden>
 <h2 id="try-title">换你来点，你会点哪里？</h2>
 <div class="strip" role="group" aria-label="选择一处，回放两次结果">
@@ -95,6 +114,27 @@
 <aside><b>我会怎么回这通电话</b><p>“我复现了。您先试试点中间的‘至’，或者点右边的小日历。选完看一下起止日期对不对。我这边把两个点不动的位置都记下了。”</p></aside>
 <p>这是根据公开问题做的独立排查。测试用的是公开版日期组件和外层鼠标处理代码，没连接企业版或客户系统。上面的调整只代表我的本地测试结果。</p>
 <p><a href="https://github.com/dataease/dataease/issues/20554">看原始反馈 ↗</a>　<a href="https://github.com/wang-builds/portfolio/blob/main/notes/date-focus.md">查看复测记录和边界 ↗</a></p></div></details>
+<section id="watch" aria-labelledby="watch-title">
+  <div class="clip-info">
+    <h2 id="watch-title">看我点三次</h2>
+    <p class="small">贺洋 · 15 秒 · 静音也能看</p>
+  </div>
+  <video width="540" height="960" controls playsinline preload="none"
+         src="date.mp4" poster="first.jpg" aria-label="日期框点击的本地复测" aria-describedby="watch-text">
+    <a href="date.mp4">直接打开视频</a>
+  </video>
+  <div class="clip-action">
+    <div class="video-links">
+      <a id="get-clip" href="date.mp4" download="贺洋的挑错本-日期框排障.mp4">保存视频</a>
+      <button id="share-clip" type="button" hidden>转发视频</button>
+    </div>
+    <p id="file-note" class="small" aria-live="polite"></p>
+    <p id="watch-text">点左边，日历没打开。点中间的“至”，打开了。我在本地让输入框能获得焦点，再点左边也能打开。</p>
+    <p class="small">用 DataEase 公开组件自动点击录制，红圈标出落点。最后一次用的是本地改动。</p>
+    <p class="clip-more"><a href="#replay" hidden>换你来点</a><a href="#meet">找贺洋</a><a href="date.mp4">直接打开 MP4</a></p>
+  </div>
+</section>
+
 <div class="share" data-title="同一个日期框，怎么你能点开？" data-url="https://wang-builds.github.io/portfolio/notes/focus/">
 <button type="button" class="share-native" hidden>分享这道题</button>
 <button type="button" class="copy" hidden>复制题目和链接</button>
