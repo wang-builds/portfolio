@@ -71,10 +71,22 @@ def page(slug, title, description, main, date=RELEASE):
             "contentUrl": page_url + "date.mp4",
             "uploadDate": "2026-12-29", "author": AUTHOR,
         }
+    if slug == "refund":
+        data["video"] = {
+            "@type": "VideoObject", "name": "带新人回这通电话 · Did you stop both parcels?",
+            "description": "在点练里回一张虚构的售后工单。先试答，再查包裹号，最后换一单自己试。英文合成旁白与中英字幕。",
+            "thumbnailUrl": page_url + "poster.jpg", "duration": "PT52.4S",
+            "contentUrl": page_url + "parcels.mp4", "inLanguage": "en",
+            "uploadDate": "2026-12-29", "author": AUTHOR,
+        }
     schema = json.dumps(data, ensure_ascii=False, indent=2).replace("<", r"\u003c")
     published = f'<meta property="article:published_time" content="{date}">' if slug else ''
     if slug == "focus":
         published += '\n<link rel="stylesheet" href="replay.css">\n<script src="replay.js" defer></script>'
+    if slug == "refund":
+        published += '\n<link rel="stylesheet" href="lesson.css">\n<script src="lesson.js" defer></script>'
+    if slug in {"focus", "refund"}:
+        published += '\n<script src="../video.js" defer></script>'
     return f'''<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -239,8 +251,12 @@ def render():
                         + "<noscript>" + question + "</noscript>")
         reveal = f'''<details class="answer"><summary>{t['reveal']}</summary>
 <div class="solved"><h2>{t['answer']}</h2>{t['verdict']}</div><div class="analysis">{t['note']}</div></details>'''
-        media = Path(__file__).with_name("recording.html").read_text(encoding="utf-8") if slug == "focus" else ""
-        play = ' <a href="#watch">看 15 秒实录 ↓</a>' if media else ''
+        clips = {"focus": ("recording.html", "看 15 秒实录"), "refund": ("parcels.html", "看 52 秒带教")}
+        media, play = "", ""
+        if slug in clips:
+            partial, label = clips[slug]
+            media = Path(__file__).with_name(partial).read_text(encoding="utf-8")
+            play = f' <a href="#watch">{label} ↓</a>'
         body = f'''<article>
 <div class="intro"><div><div class="tag">第 {t['no']} 题　{t['kind']}</div>
 <h1>{"<br>".join(t["lines"])}</h1></div>{art.format(base="../")}</div>

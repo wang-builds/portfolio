@@ -1,0 +1,75 @@
+1
+00:00:00,200 --> 00:00:01,700
+A customer asks,
+
+2
+00:00:01,700 --> 00:00:03,120
+“I got my refund.
+
+3
+00:00:03,120 --> 00:00:05,180
+Did you stop both parcels?”
+
+4
+00:00:05,380 --> 00:00:08,680
+In this practice ticket, let’s try A.
+
+5
+00:00:08,800 --> 00:00:11,580
+It promises neither parcel will arrive.
+
+6
+00:00:11,910 --> 00:00:13,600
+Look at the feedback.
+
+7
+00:00:13,680 --> 00:00:17,100
+Which parcel did the driver pick up?
+
+8
+00:00:17,500 --> 00:00:20,230
+Check the codes in the middle.
+
+9
+00:00:20,400 --> 00:00:24,170
+At 10:06, the depot stopped P3.
+
+10
+00:00:24,380 --> 00:00:25,980
+Three minutes later,
+
+11
+00:00:25,980 --> 00:00:28,660
+the driver picked up P4.
+
+12
+00:00:28,830 --> 00:00:31,640
+So only one stop is confirmed.
+
+13
+00:00:31,780 --> 00:00:33,810
+Let’s try B.
+
+14
+00:00:33,920 --> 00:00:36,100
+“We stopped P3.
+
+15
+00:00:36,130 --> 00:00:39,610
+I’ll request a hold on P4 with the carrier
+
+16
+00:00:39,610 --> 00:00:42,160
+and update you by 10:30.”
+
+17
+00:00:42,420 --> 00:00:44,290
+Select Next ticket.
+
+18
+00:00:44,380 --> 00:00:48,410
+This time, both scans are for the same parcel.
+
+19
+00:00:48,620 --> 00:00:51,750
+What would you say?

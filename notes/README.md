@@ -15,6 +15,16 @@ python3 notes/build.py --check
 
 文章在 `stories`。脚本写入 `docs/notes/` 下的文章、目录和订阅源，同时更新 `docs/sitemap.xml`。分享图和题卡是独立静态文件。改题目后，请对照文章、横版分享图和带二维码的竖版题卡，确认问题、署名和链接一致。
 
+## 售后带教
+
+[观看 52 秒实录与分段文字](https://wang-builds.github.io/portfolio/notes/refund/#watch) · [换一单自己答](https://wang-builds.github.io/clickdrill/support-zh.html#retry-2) · [English exercise](https://wang-builds.github.io/clickdrill/support-en.html#retry-2)
+
+客户问两件货是否都已停发。我先故意试了一句过度承诺的回答，读完系统的反馈，再把同一订单的两条记录按包裹号拆开。片尾换成同一个包裹的两条冲突记录。第二单让学员独立判断。
+
+界面来自点练的[公开练习](https://github.com/wang-builds/clickdrill/blob/8755eec/docs/support-en.html)。订单全是虚构的。用浏览器自动点选并录制真实反馈，按原触点标记、剪辑停顿、放大界面、加证据框。英文旁白由 Sound 合成，调整响度后配中英字幕。点击音与日期框实录相同。可取[中文字幕](../docs/notes/refund/parcels-zh.srt)和[英文字幕](../docs/notes/refund/parcels-en.srt)。
+
+网页支持时间跳转，需站点支持媒体分段请求。打开分享面板前只取本站对应的公开成片，学员的操作和回复不会写进视频。两页共用 `docs/notes/video.js`。本题正文模板为 `notes/parcels.html`。更新后请实测第一次点时间按钮、视频播放到结尾、两种语言的第二单和讲师包下载。
+
 ## 日期框录屏
 
 [15 秒实录与字幕说明](https://wang-builds.github.io/portfolio/notes/focus/#watch) · [复测步骤和范围](date-focus.md)
