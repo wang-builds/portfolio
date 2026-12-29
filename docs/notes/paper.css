@@ -56,7 +56,7 @@ aside{border-left:3px solid var(--rust);padding:0 0 0 1.1rem;margin:1.5rem 0}
 aside b{display:block;color:var(--rust);margin-bottom:.38em}
 .action{display:inline-block;border-radius:5px;margin:.14rem 0}
 .share{margin:1.1rem 0 1.2rem;gap:10px 16px}
-.share label{width:100%}
+.share a.picture{font-size:.95rem;line-height:44px;font-weight:600}.share label{width:100%}
 textarea{display:block;background:#fff;border:1px solid var(--teal);padding:10px;border-radius:5px;width:100%;font:16px/1.5 var(--sans);color:var(--ink)}
 button{background:transparent;border:1px solid var(--line);color:var(--teal);border-radius:5px;min-height:44px}
 .next{display:block;margin-top:2rem;padding:1rem 0;border-top:1px solid var(--line)}

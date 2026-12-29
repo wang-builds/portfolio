@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>贺洋 Yang He · 作品和联系方式</title>
+<meta name="description" content="剪字和点练的作者贺洋。看一篇实测，聊聊软件实施、技术支持、培训或一起做产品。">
+<meta name="theme-color" content="#fffbf2">
+<link rel="canonical" href="https://wang-builds.github.io/portfolio/card/">
+<meta property="og:title" content="贺洋 Yang He · 作品和联系方式">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://wang-builds.github.io/portfolio/card/">
+<meta property="og:image" content="https://wang-builds.github.io/portfolio/card/yang-he.jpg">
+<meta property="og:image:alt" content="贺洋的名片、剪字和点练的用途、公开作品页二维码">
+<meta property="og:description" content="我做软件，也给自己的工具挑错。欢迎交流工具、培训和岗位。">
+<link rel="alternate" type="application/atom+xml" href="../notes/feed.xml" title="贺洋的挑错本">
+<link rel="stylesheet" href="../notes/paper.css">
+<style>
+main,nav,footer{max-width:660px}
+.bio{margin:1.3rem 0 1.1rem;display:grid;grid-template-columns:1fr 26%;align-items:center;gap:10px}
+h1{font-size:clamp(2.45rem,7vw,3.6rem);margin:0 0 .12em}
+.en{font:italic 1.25rem/1.3 Georgia,serif;padding-left:.5rem;letter-spacing:0}
+.bio p{font-size:.91rem;color:var(--muted)}
+.me{display:flex;gap:4px 18px;align-items:center;flex-wrap:wrap;margin:1rem 0 .3rem}
+.me a{font-weight:600}
+.me button{padding:.64rem .84rem}
+.me+p{font-size:.83rem;color:var(--muted)}
+h2{font-size:1.4rem;margin-top:0}
+section+section{border-top:1px solid var(--line);padding:1.4rem 0}
+section:first-child{padding-bottom:1.2rem}
+.what a{display:grid;grid-template-columns:5em 1fr .95em;gap:10px;line-height:1.5;padding:.9rem 0;text-decoration:none;color:inherit;border-bottom:1px dashed var(--line)}
+.what a:last-child{border:0;padding-bottom:0}
+.what a b{font-size:.94rem;color:var(--teal);text-decoration:underline;text-underline-offset:.2em}
+.what a span{font-size:.93rem;color:#415b55}
+.what a em{font-style:normal;color:var(--rust)}
+.line{margin:.8rem 0;display:flex;gap:.45rem 1.15rem;flex-wrap:wrap;align-items:center}
+.share{margin:1rem 0}
+.share-a{display:inline-block;line-height:44px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 15px;margin:1.1rem 0}
+.cards a{font-size:.94rem;font-weight:650;text-align:center}
+.cards img{display:block;width:100%;height:auto;border:1px solid #c5c7b8;margin-bottom:.32rem}
+#save{scroll-margin-top:1rem}
+#mailtext{display:block;font-size:16px;padding:.48rem;margin-top:.35rem;width:100%}
+#msg{font-size:.88rem;color:var(--teal)}
+@media(max-width:420px){.bio{margin:1.1rem 0 .93rem;grid-template-columns:1fr 26%}.bio p{font-size:.82rem}.en{font-size:1.03rem}nav span{gap:10px}.what a{grid-template-columns:4.4em 1fr .8em;gap:5px}.me{gap:6px 14px}.me button,.me .action{padding:.72em .89em}.me+p{font-size:.8rem}.cards{gap:12px}.cards a{font-size:.85rem}}
+</style>
+<script src="../notes/send.js" defer></script>
+</head>
+<body>
+<header><nav aria-label="名片导航"><a href="../" class="logo">贺洋的作品</a><span><a href="../notes/">挑错本</a><a href="#save">存名片</a></span></nav></header>
+<main>
+<section>
+<div class="bio"><div><h1>贺洋<span class="en" lang="en">Yang He</span></h1><p>软件实施 · 客户培训 · 技术支持</p></div><img class="otter" src="../notes/otter.webp" width="1254" height="1254" alt=""></div>
+<p>你好，我是贺洋。我做了剪字和点练，一个帮人剪口播，一个让新人照着截图练操作。</p>
+<p>想认识做产品、录课和带新人培训的朋友。我也在看工作机会，城市可以聊。</p>
+<div class="me"><a href="Yang-He.vcf" download="Yang-He.vcf" class="action" id="vcard">保存联系人</a><button type="button" id="copy-mail" hidden>复制邮箱</button></div>
+<p>下载名片文件后，由你选择是否存入通讯录。</p>
+<div class="line"><a id="email" href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a><a href="https://github.com/a3152557994-ship-it" lang="en">GitHub ↗</a></div>
+<span id="msg" role="status"></span>
+<label hidden id="manual">请长按复制邮箱<input id="mailtext" readonly></label>
+</section>
+<section class="what" aria-labelledby="open"><h2 id="open">从哪儿聊起？</h2>
+<a href="../notes/cut/"><b>剪辑实测</b><span>“别把这段掐掉”，30 元怎么没了？</span><em>→</em></a>
+<a href="../#work"><b>岗位实操</b><span>看我怎么验收门店系统、查售后工单</span><em>→</em></a>
+<a href="../#services"><b>项目合作</b><span>带新人练操作、核对订单或做口播粗剪</span><em>→</em></a>
+<a href="../#together"><b>一起做</b><span>你熟悉行业，我们一起试一个新点子</span><em>→</em></a>
+</section>
+<section id="save">
+<h2>把名片或一道题带走</h2>
+<p>点图片看大图，长按保存。转发给朋友时，扫码就能打开名片或查看答案。</p>
+<div class="share" data-title="贺洋的作品和联系方式" data-url="https://wang-builds.github.io/portfolio/card/">
+<button class="share-native" type="button" hidden>分享名片链接</button>
+<button class="copy" type="button" hidden>复制名片链接</button><span role="status" aria-live="polite"></span>
+<label hidden>请长按复制<textarea readonly rows="3"></textarea></label>
+</div>
+<div class="cards">
+<a href="yang-he.jpg"><img src="yang-he.jpg" width="1080" height="1440" alt="贺洋的个人名片与作品二维码">贺洋的名片</a>
+<a href="cut.jpg"><img src="cut.jpg" width="1080" height="1440" alt="剪辑题，别把这段掐掉">剪辑题</a>
+<a href="stock.jpg"><img loading="lazy" src="stock.jpg" width="1080" height="1440" alt="门店验收题，两边库存都是 27 盒">门店题</a>
+<a href="refund.jpg"><img loading="lazy" src="refund.jpg" width="1080" height="1440" alt="售后题，钱已经退了，货都拦住了吗">售后题</a>
+</div>
+</section>
+</main>
+<footer><div><a href="../">完整作品</a><a href="../notes/">贺洋的挑错本</a><a href="../notes/feed.xml">订阅笔记</a></div>
+<p>第一次联系用虚构例子就好，请勿发送客户资料或原片。</p></footer>
+<script>
+const copy=document.getElementById("copy-mail");
+copy.hidden=false;
+copy.addEventListener("click",async()=>{
+ const val=document.getElementById("email").textContent, manual=document.getElementById("manual"), msg=document.getElementById("msg");
+ try{
+   await navigator.clipboard.writeText(val);
+   manual.hidden=true;msg.textContent="邮箱已复制";
+ }catch{
+   msg.textContent="";manual.hidden=false;
+   const input=document.getElementById("mailtext");
+   input.value=val;input.focus();input.select()
+ }
+});
+</script>
+</body>
+</html>

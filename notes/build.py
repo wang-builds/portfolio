@@ -68,7 +68,7 @@ def page(slug, title, description, main):
 <h2>交个朋友</h2>
 <p>我是<a href="{ME}">贺洋</a>。做过 IT 运维、软件部署和用户培训，也在维护剪字和点练。</p>
 <p>想认识在录课、带新人或做工具的朋友。哪一步你已经教了好几次，别人还是会点错？说个虚构例子就行。我们可以试着把它做成一道能当场验证的题。</p>
-<div class="contacts"><a href="{idea}">聊一个点子 ↗</a><a href="{rel}../#services">项目合作</a><a href="{rel}../#hire">招聘与实操</a></div>
+<div class="contacts"><a href="{idea}">聊一个点子 ↗</a><a href="{rel}../card/">存贺洋的名片</a><a href="{rel}../#services">项目合作</a><a href="{rel}../#hire">招聘与实操</a></div>
 <p class="small"><a href="mailto:{MAIL}">{MAIL}</a>　请勿发送客户信息或未公开素材。</p>
 </section>
 </main>
@@ -82,6 +82,7 @@ def share(slug, subject):
     return f'''<div class="share" data-title="{esc(subject)}" data-url="{url}">
 <button type="button" class="share-native" hidden>分享这道题</button>
 <button type="button" class="copy" hidden>复制题目和链接</button>
+<a href="../../card/{slug}.jpg" class="picture">打开题卡大图</a>
 <span role="status" aria-live="polite"></span>
 <noscript><a href="{url}">本题固定链接</a></noscript>
 <label hidden>请长按复制<textarea rows="3" readonly></textarea></label>

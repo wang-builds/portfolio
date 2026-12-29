@@ -1,6 +1,6 @@
 # 贺洋 · 软件实施、客户培训与工具开发
 
-[作品集](https://wang-builds.github.io/portfolio/) · [聊共创](https://wang-builds.github.io/portfolio/#together) · [岗位与合作](https://wang-builds.github.io/portfolio/#hire)
+[作品集](https://wang-builds.github.io/portfolio/) · [贺洋的名片](https://wang-builds.github.io/portfolio/card/) · [聊共创](https://wang-builds.github.io/portfolio/#together) · [岗位与合作](https://wang-builds.github.io/portfolio/#hire)
 
 ## [贺洋的挑错本](https://wang-builds.github.io/portfolio/notes/)
 
