@@ -17,6 +17,7 @@ PROOF = CUT + "/blob/bfdf3a1cd672d7e60585a3a7ed0c410ff6fb8f16/docs/sample/negati
 DRILL = "https://wang-builds.github.io/clickdrill/support-zh.html"
 NAME = "贺洋的挑错本"
 RELEASE = "2026-12-29T19:05:00+08:00"
+FOCUS_DATE = "2026-12-29T20:03:00+08:00"
 CHECK = "--check" in sys.argv
 AUTHOR = {"@type": "Person", "@id": SITE + "#yang-he", "name": "贺洋",
           "alternateName": "Yang He", "url": SITE, "sameAs": [ME]}
@@ -32,25 +33,28 @@ def save(name, data):
 def mailto(subject, template):
     return f'mailto:{MAIL}?subject={quote(subject)}&amp;body={quote(template)}'
 
-def page(slug, title, description, main):
+def page(slug, title, description, main, date=RELEASE):
     rel = "../" if slug else ""
     back = "../" if slug else "./"
     idea = mailto("挑错本｜一起试一道题", "贺洋你好，我想一起试的场景是……\n最容易做错的一步是……\n我能参与的是……")
     page_url = URL + (slug + "/" if slug else "")
-    subject = {"cut":"剪字误剪实测", "stock":"门店库存验收", "refund":"分包发货与退款"}
-    full_title = f"{title}｜{subject[slug]} · {NAME}" if slug else NAME + "｜剪辑、门店和客服的实操题"
+    subject = {"cut":"剪字误剪实测", "stock":"门店库存验收", "refund":"分包发货与退款",
+               "focus":"DataEase 日期筛选排障"}
+    full_title = f"{title}｜{subject[slug]} · {NAME}" if slug else NAME + "｜剪辑、门店、客服和软件排障"
     image = URL + (slug or "notes") + ".jpg"
     data = {"@context":"https://schema.org", "@type":"BlogPosting" if slug else "Blog",
             "name":title, "description":description, "inLanguage":"zh-CN", "url":page_url,
             "author":AUTHOR, "image":image}
     if slug:
-        data.update(headline=title, datePublished=RELEASE, mainEntityOfPage=page_url,
+        data.update(headline=title, datePublished=date, mainEntityOfPage=page_url,
                     isPartOf={"@type":"Blog", "url":URL, "name":NAME})
     else:
         data["blogPost"] = [{"@type":"BlogPosting", "url":URL+s["slug"]+"/",
-                             "headline":s["title"]} for s in stories]
+                             "headline":s["title"]} for s in reversed(stories)]
     schema = json.dumps(data, ensure_ascii=False, indent=2).replace("<", r"\u003c")
-    published = f'<meta property="article:published_time" content="{RELEASE}">' if slug else ''
+    published = f'<meta property="article:published_time" content="{date}">' if slug else ''
+    if slug == "focus":
+        published += '\n<link rel="stylesheet" href="replay.css">\n<script src="replay.js" defer></script>'
     return f'''<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -159,7 +163,27 @@ stories = [
 <p>带新人练时，我会把问题再改一点。如果同一个包裹既有停发记录，又有揽收扫描，刚才那套说法还能不能用？</p>
 ''',
          follow='''<p><a class="action" href="../../work/#support/T-83">去工单里查两份回执 →</a></p>
-<p><a href="{DRILL}">换四通电话试答 ↗</a>　<a href="{DRILL}#coach">下载讲师练习包 ↗</a></p>''')
+<p><a href="{DRILL}">换四通电话试答 ↗</a>　<a href="{DRILL}#coach">下载讲师练习包 ↗</a></p>'''),
+    dict(slug="focus", no="04", date=FOCUS_DATE, kind="软件排障",
+         title="同一个日期框，怎么你能点开？", lines=("同一个日期框，","怎么你能点开？"),
+         intro="有人说日期框点不开。你过去一试，日历却弹了出来。要是只能再问一句，你会问什么？",
+         question="你先点哪里？", tag="公开报错 · 组件实测",
+         rows=[("开始日期","改前没展开，调整后能展开。"),("结束日期","改前没展开，调整后能展开。"),
+               ("至、日历","两次都能展开。")],
+         reveal="看我会怎么问",answer="“你点的是哪几个字？能指给我看吗？”",
+         verdict='''<p>我在 DataEase 的公开反馈里看到一张截图。提问的人用红框圈了左右两块日期输入区，又用绿框圈出中间的“至”和右边的日历图标。只有绿框里的地方能点开。</p>
+<p>如果我习惯点图标，试十次也很可能说“我这儿没问题”。</p>''',
+         note='''<h2>先把日历单独拿出来试</h2>
+<p>我用两种浏览器内核、三个版本的日期控件，每次从收起状态点一处。开始日期、“至”、结束日期、日历图标，24 次全能打开。</p>
+<p>再给它加回仪表板处理鼠标按下的那段逻辑，红框里的两处就失灵了。点击确实到了输入框，可外层把浏览器接着要做的事拦了。输入框没能拿到焦点，日历也就没展开。</p>
+<h2>我改了哪一步？</h2>
+<p>项目已经给下拉搜索框留了例外。我在本地把日期范围的两个输入框也加进去。这样点击仍会通知画布，浏览器也能把光标放进去。再测四个位置，都能打开。</p>
+<aside><b>我会怎么回这通电话</b><p>“我复现了。您先试试点中间的‘至’，或者点右边的小日历。选完看一下起止日期对不对。我这边把两个点不动的位置都记下了。”</p></aside>
+<p>这是根据公开问题做的独立排查。测试用的是公开版日期组件和外层鼠标处理代码，没连接企业版或客户系统。上面的调整只代表我的本地测试结果。</p>
+<p><a href="https://github.com/dataease/dataease/issues/20554">看原始反馈 ↗</a>　<a href="https://github.com/wang-builds/portfolio/blob/main/notes/date-focus.md">查看复测记录和边界 ↗</a></p>''',
+         follow='''<h2>换你带一次新人</h2>
+<p>如果同事只能说“没反应”，试着先请他指出点了哪里，再确认他希望出现什么。也可以用下一道题练习怎么向客户解释。</p>
+<p><a class="action" href="https://wang-builds.github.io/clickdrill/support-zh.html">试接四通售后电话 →</a></p>''')
 ]
 
 
@@ -174,36 +198,42 @@ def render():
     homepage = f'''<section class="intro">
 <div><div class="tag">贺洋 · Yang He</div><h1>挑错本</h1>
 <p>{index_intro}</p></div>{art.format(base='')}</section>
-<section aria-label="题目目录">{"".join(index_row(t) for t in stories)}</section>'''
+<section aria-label="题目目录">{"".join(index_row(t) for t in reversed(stories))}</section>'''
     save("index.html", page("", NAME, index_intro, homepage))
     feed = ET.Element("feed", xmlns="http://www.w3.org/2005/Atom")
-    for k,v in [("id", URL), ("title", NAME), ("updated", RELEASE)]:
+    for k,v in [("id", URL), ("title", NAME), ("updated", max(t.get("date", RELEASE) for t in stories))]:
         ET.SubElement(feed, k).text = v
     ET.SubElement(feed, "link", rel="self", href=URL+"feed.xml")
     ET.SubElement(feed, "link", href=URL)
     author = ET.SubElement(feed,"author")
     ET.SubElement(author,"name").text = "贺洋"
     ET.SubElement(author,"uri").text = ME
-    for i,t in enumerate(stories):
+    latest = list(reversed(stories))
+    for i,t in enumerate(latest):
         slug = t["slug"]
-        nxt = stories[(i+1)%len(stories)]
+        date = t.get("date", RELEASE)
+        nxt = latest[(i+1) % len(latest)]
+        question = choices(t['question'], t['rows'], '')
+        if slug == "focus":
+            question = (Path(__file__).with_name("replay.html").read_text(encoding="utf-8")
+                        + "<noscript>" + question + "</noscript>")
         reveal = f'''<details class="answer"><summary>{t['reveal']}</summary>
 <div class="solved"><h2>{t['answer']}</h2>{t['verdict']}</div><div class="analysis">{t['note']}</div></details>'''
         body = f'''<article>
 <div class="intro"><div><div class="tag">第 {t['no']} 题　{t['kind']}</div>
 <h1>{"<br>".join(t["lines"])}</h1></div>{art.format(base="../")}</div>
-<div class="meta"><a href="{ME}">贺洋</a>　<time datetime="{RELEASE[:10]}">2026.12.29</time>　{t['tag']}</div>
+<div class="meta"><a href="{ME}">贺洋</a>　<time datetime="{date}">{date[:10].replace("-", ".")}</time>　{t['tag']}</div>
 <p class="lead">{t['intro']}</p>
-{choices(t['question'], t['rows'], reveal)}
+{question}{reveal}
 {share(slug,t['title'])}
 <div class="followup">{t['follow']}</div>
 </article>
 <a class="next" href="../{nxt['slug']}/"><small>再看一道　{nxt['kind']}</small><b>{nxt['title']} →</b></a>'''
-        save(slug+"/index.html", page(slug,t["title"],t["intro"],body))
+        save(slug+"/index.html", page(slug,t["title"],t["intro"],body,date))
         entry = ET.SubElement(feed,"entry")
         url = URL+slug+"/"
         ET.SubElement(entry,"link",href=url)
-        for k,v in [("id",url),("title",t["title"]),("updated",RELEASE),("summary",t["intro"])]:
+        for k,v in [("id",url),("title",t["title"]),("updated",date),("summary",t["intro"])]:
             ET.SubElement(entry,k).text = v
     ET.indent(feed)
     save("feed.xml", ET.tostring(feed,encoding='utf-8',xml_declaration=True).decode()+'\n')

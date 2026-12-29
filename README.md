@@ -4,6 +4,7 @@
 
 ## [贺洋的挑错本](https://wang-builds.github.io/portfolio/notes/)
 
+- [同一个日期框，怎么你能点开？](https://wang-builds.github.io/portfolio/notes/focus/)　回放四个位置的点击结果，附 [DataEase 公开组件复测记录](notes/date-focus.md)。
 - [“别把这段掐掉”，30 元怎么没了？](https://wang-builds.github.io/portfolio/notes/cut/)　剪字 Mac 版同一条合成录音改动前后的字幕和复测代码。
 - [两边都是 27 盒，能签字了吗？](https://wang-builds.github.io/portfolio/notes/stock/)　模拟门店的验收题。
 - [钱已经退了，货都拦住了吗？](https://wang-builds.github.io/portfolio/notes/refund/)　模拟拆包工单的电话答复。

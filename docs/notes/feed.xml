@@ -2,7 +2,7 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
   <id>https://wang-builds.github.io/portfolio/notes/</id>
   <title>贺洋的挑错本</title>
-  <updated>2026-12-29T19:05:00+08:00</updated>
+  <updated>2026-12-29T20:03:00+08:00</updated>
   <link rel="self" href="https://wang-builds.github.io/portfolio/notes/feed.xml" />
   <link href="https://wang-builds.github.io/portfolio/notes/" />
   <author>
@@ -10,11 +10,18 @@
     <uri>https://github.com/a3152557994-ship-it</uri>
   </author>
   <entry>
-    <link href="https://wang-builds.github.io/portfolio/notes/cut/" />
-    <id>https://wang-builds.github.io/portfolio/notes/cut/</id>
-    <title>“别把这段掐掉”，30 元怎么没了？</title>
+    <link href="https://wang-builds.github.io/portfolio/notes/focus/" />
+    <id>https://wang-builds.github.io/portfolio/notes/focus/</id>
+    <title>同一个日期框，怎么你能点开？</title>
+    <updated>2026-12-29T20:03:00+08:00</updated>
+    <summary>有人说日期框点不开。你过去一试，日历却弹了出来。要是只能再问一句，你会问什么？</summary>
+  </entry>
+  <entry>
+    <link href="https://wang-builds.github.io/portfolio/notes/refund/" />
+    <id>https://wang-builds.github.io/portfolio/notes/refund/</id>
+    <title>钱已经退了，货都拦住了吗？</title>
     <updated>2026-12-29T19:05:00+08:00</updated>
-    <summary>我给自己的剪辑工具出了一道题。录音里有两个价格，中间叮嘱了一句别剪。猜猜它最后留了几句？</summary>
+    <summary>客户打来电话，想确认两件货是不是都停发了。你手里只有一张订单和三条记录。你会怎么回？</summary>
   </entry>
   <entry>
     <link href="https://wang-builds.github.io/portfolio/notes/stock/" />
@@ -24,10 +31,10 @@
     <summary>假设你在给一家店换收银系统。导入燕麦奶的库存，总数刚好对上了。店长催你签字，你还查什么？</summary>
   </entry>
   <entry>
-    <link href="https://wang-builds.github.io/portfolio/notes/refund/" />
-    <id>https://wang-builds.github.io/portfolio/notes/refund/</id>
-    <title>钱已经退了，货都拦住了吗？</title>
+    <link href="https://wang-builds.github.io/portfolio/notes/cut/" />
+    <id>https://wang-builds.github.io/portfolio/notes/cut/</id>
+    <title>“别把这段掐掉”，30 元怎么没了？</title>
     <updated>2026-12-29T19:05:00+08:00</updated>
-    <summary>客户打来电话，想确认两件货是不是都停发了。你手里只有一张订单和三条记录。你会怎么回？</summary>
+    <summary>我给自己的剪辑工具出了一道题。录音里有两个价格，中间叮嘱了一句别剪。猜猜它最后留了几句？</summary>
   </entry>
 </feed>

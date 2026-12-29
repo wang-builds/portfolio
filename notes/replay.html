@@ -1,0 +1,17 @@
+<section id="replay" class="evidence" aria-labelledby="try-title" hidden>
+<h2 id="try-title">换你来点，你会点哪里？</h2>
+<div class="strip" role="group" aria-label="选择一处，回放两次结果">
+<button type="button" aria-pressed="false" data-slot="start">开始日期</button>
+<button type="button" aria-pressed="false" data-slot="separator">至</button>
+<button type="button" aria-pressed="false" data-slot="end">结束日期</button>
+<button type="button" aria-pressed="false" data-slot="calendar" aria-label="日历图标">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1"/>
+</svg></button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div id="compare"><span>改动前<b id="before">等你点一下</b></span><span>本地调整后<b id="after">等你点一下</b></span></div>
+<p id="explain">四处都可以试。试完，再换个位置看看。</p>
+</div>
+<p class="small">组件测试结果回放 · 每次从日历收起时开始</p>
+</section>

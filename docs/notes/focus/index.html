@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同一个日期框，怎么你能点开？｜DataEase 日期筛选排障 · 贺洋的挑错本</title>
+<meta name="description" content="有人说日期框点不开。你过去一试，日历却弹了出来。要是只能再问一句，你会问什么？">
+<meta name="author" content="贺洋 / Yang He">
+<meta name="theme-color" content="#fffaf0">
+<link rel="canonical" href="https://wang-builds.github.io/portfolio/notes/focus/">
+<link rel="alternate" type="application/atom+xml" href="https://wang-builds.github.io/portfolio/notes/feed.xml" title="贺洋的挑错本">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="贺洋的挑错本">
+<meta property="og:title" content="同一个日期框，怎么你能点开？｜DataEase 日期筛选排障 · 贺洋的挑错本">
+<meta property="og:description" content="有人说日期框点不开。你过去一试，日历却弹了出来。要是只能再问一句，你会问什么？">
+<meta property="og:url" content="https://wang-builds.github.io/portfolio/notes/focus/">
+<meta property="og:image" content="https://wang-builds.github.io/portfolio/notes/focus.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="同一个日期框，怎么你能点开？｜DataEase 日期筛选排障 · 贺洋的挑错本，画面是一只用红笔检查胶片的水獭">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="同一个日期框，怎么你能点开？｜DataEase 日期筛选排障 · 贺洋的挑错本">
+<meta name="twitter:description" content="有人说日期框点不开。你过去一试，日历却弹了出来。要是只能再问一句，你会问什么？">
+<meta name="twitter:image" content="https://wang-builds.github.io/portfolio/notes/focus.jpg">
+<meta property="article:published_time" content="2026-12-29T20:03:00+08:00">
+<link rel="stylesheet" href="replay.css">
+<script src="replay.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "name": "同一个日期框，怎么你能点开？",
+  "description": "有人说日期框点不开。你过去一试，日历却弹了出来。要是只能再问一句，你会问什么？",
+  "inLanguage": "zh-CN",
+  "url": "https://wang-builds.github.io/portfolio/notes/focus/",
+  "author": {
+    "@type": "Person",
+    "@id": "https://wang-builds.github.io/portfolio/#yang-he",
+    "name": "贺洋",
+    "alternateName": "Yang He",
+    "url": "https://wang-builds.github.io/portfolio/",
+    "sameAs": [
+      "https://github.com/a3152557994-ship-it"
+    ]
+  },
+  "image": "https://wang-builds.github.io/portfolio/notes/focus.jpg",
+  "headline": "同一个日期框，怎么你能点开？",
+  "datePublished": "2026-12-29T20:03:00+08:00",
+  "mainEntityOfPage": "https://wang-builds.github.io/portfolio/notes/focus/",
+  "isPartOf": {
+    "@type": "Blog",
+    "url": "https://wang-builds.github.io/portfolio/notes/",
+    "name": "贺洋的挑错本"
+  }
+}
+</script>
+<link rel="stylesheet" href="../paper.css">
+<script src="../send.js" defer></script>
+</head>
+<body>
+<header><nav aria-label="栏目"><a class="logo" href="../">贺洋的挑错本</a><span><a href="../../">作品</a><a href="#meet">找贺洋</a></span></nav></header>
+<main>
+<article>
+<div class="intro"><div><div class="tag">第 04 题　软件排障</div>
+<h1>同一个日期框，<br>怎么你能点开？</h1></div><img class="otter" src="../otter.webp" width="1254" height="1254" alt="拿红笔检查胶片的一只水獭"></div>
+<div class="meta"><a href="https://github.com/a3152557994-ship-it">贺洋</a>　<time datetime="2026-12-29T20:03:00+08:00">2026.12.29</time>　公开报错 · 组件实测</div>
+<p class="lead">有人说日期框点不开。你过去一试，日历却弹了出来。要是只能再问一句，你会问什么？</p>
+<section id="replay" class="evidence" aria-labelledby="try-title" hidden>
+<h2 id="try-title">换你来点，你会点哪里？</h2>
+<div class="strip" role="group" aria-label="选择一处，回放两次结果">
+<button type="button" aria-pressed="false" data-slot="start">开始日期</button>
+<button type="button" aria-pressed="false" data-slot="separator">至</button>
+<button type="button" aria-pressed="false" data-slot="end">结束日期</button>
+<button type="button" aria-pressed="false" data-slot="calendar" aria-label="日历图标">
+<svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1"/>
+</svg></button>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div id="compare"><span>改动前<b id="before">等你点一下</b></span><span>本地调整后<b id="after">等你点一下</b></span></div>
+<p id="explain">四处都可以试。试完，再换个位置看看。</p>
+</div>
+<p class="small">组件测试结果回放 · 每次从日历收起时开始</p>
+</section>
+<noscript><section class="evidence" aria-label="原始记录">
+<h2>你先点哪里？</h2><dl><div><dt>开始日期</dt><dd>改前没展开，调整后能展开。</dd></div><div><dt>结束日期</dt><dd>改前没展开，调整后能展开。</dd></div><div><dt>至、日历</dt><dd>两次都能展开。</dd></div></dl></section>
+</noscript><details class="answer"><summary>看我会怎么问</summary>
+<div class="solved"><h2>“你点的是哪几个字？能指给我看吗？”</h2><p>我在 DataEase 的公开反馈里看到一张截图。提问的人用红框圈了左右两块日期输入区，又用绿框圈出中间的“至”和右边的日历图标。只有绿框里的地方能点开。</p>
+<p>如果我习惯点图标，试十次也很可能说“我这儿没问题”。</p></div><div class="analysis"><h2>先把日历单独拿出来试</h2>
+<p>我用两种浏览器内核、三个版本的日期控件，每次从收起状态点一处。开始日期、“至”、结束日期、日历图标，24 次全能打开。</p>
+<p>再给它加回仪表板处理鼠标按下的那段逻辑，红框里的两处就失灵了。点击确实到了输入框，可外层把浏览器接着要做的事拦了。输入框没能拿到焦点，日历也就没展开。</p>
+<h2>我改了哪一步？</h2>
+<p>项目已经给下拉搜索框留了例外。我在本地把日期范围的两个输入框也加进去。这样点击仍会通知画布，浏览器也能把光标放进去。再测四个位置，都能打开。</p>
+<aside><b>我会怎么回这通电话</b><p>“我复现了。您先试试点中间的‘至’，或者点右边的小日历。选完看一下起止日期对不对。我这边把两个点不动的位置都记下了。”</p></aside>
+<p>这是根据公开问题做的独立排查。测试用的是公开版日期组件和外层鼠标处理代码，没连接企业版或客户系统。上面的调整只代表我的本地测试结果。</p>
+<p><a href="https://github.com/dataease/dataease/issues/20554">看原始反馈 ↗</a>　<a href="https://github.com/wang-builds/portfolio/blob/main/notes/date-focus.md">查看复测记录和边界 ↗</a></p></div></details>
+<div class="share" data-title="同一个日期框，怎么你能点开？" data-url="https://wang-builds.github.io/portfolio/notes/focus/">
+<button type="button" class="share-native" hidden>分享这道题</button>
+<button type="button" class="copy" hidden>复制题目和链接</button>
+<a href="../../card/focus.jpg" class="picture">打开题卡大图</a>
+<span role="status" aria-live="polite"></span>
+<noscript><a href="https://wang-builds.github.io/portfolio/notes/focus/">本题固定链接</a></noscript>
+<label hidden>请长按复制<textarea rows="3" readonly></textarea></label>
+</div>
+<div class="followup"><h2>换你带一次新人</h2>
+<p>如果同事只能说“没反应”，试着先请他指出点了哪里，再确认他希望出现什么。也可以用下一道题练习怎么向客户解释。</p>
+<p><a class="action" href="https://wang-builds.github.io/clickdrill/support-zh.html">试接四通售后电话 →</a></p></div>
+</article>
+<a class="next" href="../refund/"><small>再看一道　售后培训</small><b>钱已经退了，货都拦住了吗？ →</b></a>
+<section id="meet">
+<h2>交个朋友</h2>
+<p>我是<a href="https://github.com/a3152557994-ship-it">贺洋</a>。做过 IT 运维、软件部署和用户培训，也在维护剪字和点练。</p>
+<p>想认识在录课、带新人或做工具的朋友。哪一步你已经教了好几次，别人还是会点错？说个虚构例子就行。我们可以试着把它做成一道能当场验证的题。</p>
+<div class="contacts"><a href="mailto:a3152557994@gmail.com?subject=%E6%8C%91%E9%94%99%E6%9C%AC%EF%BD%9C%E4%B8%80%E8%B5%B7%E8%AF%95%E4%B8%80%E9%81%93%E9%A2%98&amp;body=%E8%B4%BA%E6%B4%8B%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%B8%80%E8%B5%B7%E8%AF%95%E7%9A%84%E5%9C%BA%E6%99%AF%E6%98%AF%E2%80%A6%E2%80%A6%0A%E6%9C%80%E5%AE%B9%E6%98%93%E5%81%9A%E9%94%99%E7%9A%84%E4%B8%80%E6%AD%A5%E6%98%AF%E2%80%A6%E2%80%A6%0A%E6%88%91%E8%83%BD%E5%8F%82%E4%B8%8E%E7%9A%84%E6%98%AF%E2%80%A6%E2%80%A6">聊一个点子 ↗</a><a href="../../card/">存贺洋的名片</a><a href="../../#services">项目合作</a><a href="../../#hire">招聘与实操</a></div>
+<p class="small"><a href="mailto:a3152557994@gmail.com">a3152557994@gmail.com</a>　请勿发送客户信息或未公开素材。</p>
+</section>
+</main>
+<footer><div><a href="https://github.com/a3152557994-ship-it">贺洋 · Yang He</a><a href="https://wang-builds.github.io/portfolio/notes/feed.xml">订阅（Atom）</a><a href="../">全部笔记 ↑</a></div>
+<p>案例开发、文字整理和插画有 AI 协助。这里不收集答题记录。</p></footer>
+</body></html>
