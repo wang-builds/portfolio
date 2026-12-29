@@ -1,7 +1,8 @@
 """Render 贺洋的挑错本 into docs/notes. Python 3.9+, no network or dependencies."""
 from pathlib import Path
 from html import escape as esc
-from urllib.parse import quote
+from html.parser import HTMLParser
+from urllib.parse import quote, unquote
 from xml.etree import ElementTree as ET
 import json
 import sys
@@ -22,8 +23,19 @@ CHECK = "--check" in sys.argv
 AUTHOR = {"@type": "Person", "@id": SITE + "#yang-he", "name": "贺洋",
           "alternateName": "Yang He", "url": SITE, "sameAs": [ME]}
 
+class CheckLinks(HTMLParser):
+    def handle_starttag(self, tag, attrs):
+        for key, value in attrs:
+            if key in {"href", "src", "poster", "action"} and value:
+                if any(c in unquote(value) for c in "{}"):
+                    raise ValueError(f"Unresolved link in <{tag}> at {self.getpos()}: {value}")
+
 def save(name, data):
     target = OUT / name
+    if target.suffix == ".html":
+        links = CheckLinks()
+        links.feed(data)
+        links.close()
     if CHECK:
         assert target.read_text(encoding="utf-8") == data, f"Run notes/build.py to update {name}"
     else:
@@ -164,14 +176,14 @@ stories = [
          intro="客户打来电话，想确认两件货是不是都停发了。你手里只有一张订单和三条记录。你会怎么回？",
          question="工单 T-83 的三条记录",tag="虚构工单 · 新人练习",
          rows=[("10:05","仓库已把 P4 交出。"),("10:06","仓库确认 <mark>P3</mark> 停发。"),("10:09","快递系统有 <mark>P4</mark> 的揽收记录。")],
-         reveal="听听我会怎么答",answer="只能确认一件停发。",verdict='''<p>“我查到一件已经停发。另一件快递员已揽收，我先联系快递核实能否拦截，今天 11 点前再告诉您进度。”</p><p class="small">这里假设能在 11 点前回访。实际答复要按团队能做到的时间说。</p>''',
+         reveal="听听我会怎么答",answer="只能确认一件停发。",verdict='''<p>“我查到一件已经停发。另一件快递员已揽收，我先联系快递核实能否拦截，今天 10:30 前再告诉您进度。”</p><p class="small">这里假设能在 10:30 前回访。实际答复要按团队能做到的时间说。</p>''',
          note=f'''<h2>为什么要分开回？</h2>
 <p>退款看的是钱，停发看的是仓库，拦截还得等物流回执。把三件事混到一句“已经处理好了”里，下一通电话就很难接了。</p>
 <aside><b>给下一班留三行</b><p>P3 已停发，留存 10:06 的回执。<br>P4 已揽收，等物流处理编号。<br>即使没拿到结果，也按约定时间回电话。</p></aside>
 <p>带新人练时，我会把问题再改一点。如果同一个包裹既有停发记录，又有揽收扫描，刚才那套说法还能不能用？</p>
 ''',
-         follow='''<p><a class="action" href="../../work/#support/T-83">去工单里查两份回执 →</a></p>
-<p><a href="{DRILL}">换四通电话试答 ↗</a>　<a href="{DRILL}#coach">下载讲师练习包 ↗</a></p>'''),
+         follow=f'''<p><a class="action" href="../../work/#support/T-83">去工单里查两份回执 →</a></p>
+<p><a href="{DRILL}">换四通电话试答 ↗</a>　<a href="{DRILL}#coach">看讲师说明和下载包 ↗</a></p>'''),
     dict(slug="focus", no="04", date=FOCUS_DATE, kind="软件排障",
          title="同一个日期框，怎么你能点开？", lines=("同一个日期框，","怎么你能点开？"),
          intro="有人说日期框点不开。你过去一试，日历却弹了出来。要是只能再问一句，你会问什么？",
